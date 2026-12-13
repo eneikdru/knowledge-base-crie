@@ -2,1143 +2,2738 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>ФБУН ЦНИИ Эпидемиологии — База Знаний и AI-Ассистент</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ФБУН ЦНИИ Эпидемиологии — Образовательный центр</title>
   <style>
     :root {
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --primary-light: #e0f2fe;
-      --accent: #059669;
-      --accent-hover: #047857;
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-elevated: #334155;
-      --border: #475569;
-      --border-subtle: #334155;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --radius: 10px;
-      --shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #0f4c81;
+      --primary-hover: #0b3a63;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --radius: 8px;
+      --radius-sm: 6px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; }
-    header { background: var(--surface); border-bottom: 1px solid var(--border-subtle); padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-    .brand-title { font-size: 1.15rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 0.6rem; }
-    .brand-sub { font-size: 0.75rem; color: var(--text-muted); font-weight: normal; display: block; }
-    .auth-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.75rem; border-radius: 999px; background: rgba(5,150,105,0.15); border: 1px solid var(--accent); color: #34d399; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    .nav-tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border-subtle); padding: 0 1.5rem; overflow-x: auto; gap: 0.5rem; }
-    .nav-tab { padding: 0.9rem 1.25rem; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
-    .nav-tab:hover { color: var(--text-main); }
-    .nav-tab.active { color: #38bdf8; border-bottom-color: #38bdf8; }
-    main { flex: 1; padding: 1.5rem; max-width: 1400px; margin: 0 auto; width: 100%; }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-    .banner-download { background: linear-gradient(135deg, #0369a1, #0f766e); border-radius: var(--radius); padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); }
-    .banner-text h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.25rem; color: #fff; }
-    .banner-text p { font-size: 0.85rem; color: #e0f2fe; }
-    .btn-download-all { background: #fff; color: #0f172a; border: none; border-radius: 6px; padding: 0.65rem 1.25rem; font-size: 0.9rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; transition: background 0.2s; }
-    .btn-download-all:hover { background: #f1f5f9; }
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
-    .doc-card { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 1.25rem; display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform 0.15s, border-color 0.15s; }
-    .doc-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .doc-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
-    .badge-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 4px; background: rgba(2,132,199,0.2); color: #38bdf8; border: 1px solid rgba(2,132,199,0.3); }
-    .doc-title { font-size: 0.95rem; font-weight: 600; color: #fff; margin-bottom: 0.5rem; line-height: 1.4; flex: 1; }
-    .doc-annotation { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.4; }
-    .btn-download-docx { background: var(--primary); color: #fff; border: 1px solid var(--primary); border-radius: 6px; padding: 0.5rem 0.9rem; font-size: 0.825rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; cursor: pointer; transition: background 0.2s; margin-top: auto; }
-    .btn-download-docx:hover { background: var(--primary-dark); }
-    .agent-workspace { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.25rem; height: calc(100vh - 160px); min-height: 640px; }
-    @media (max-width: 980px) { .agent-workspace { grid-template-columns: 1fr; height: auto; } }
-    .agent-chat-pane { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border-subtle); overflow: hidden; }
-    .agent-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1rem; background: rgba(0,0,0,0.25); border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; gap: 0.5rem; }
-    .approved-label { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.825rem; font-weight: 600; color: #34d399; cursor: pointer; user-select: none; }
-    .approved-checkbox { accent-color: #059669; width: 16px; height: 16px; cursor: pointer; }
-    .btn-upload-tpl { background: var(--primary); color: #fff; border: none; border-radius: 6px; padding: 0.35rem 0.75rem; font-size: 0.775rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; }
-    .btn-upload-tpl:hover { background: var(--primary-dark); }
-    .chat-messages { flex: 1; overflow-y: auto; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.85rem; }
-    .chat-msg { max-width: 90%; padding: 0.8rem 1.1rem; border-radius: var(--radius); line-height: 1.5; font-size: 0.9rem; }
-    .chat-msg.user { align-self: flex-end; background: var(--primary-dark); color: #fff; border-bottom-right-radius: 2px; }
-    .chat-msg.assistant { align-self: flex-start; background: var(--surface-elevated); color: var(--text-main); border-bottom-left-radius: 2px; border: 1px solid var(--border); }
-    .chat-citations { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: #38bdf8; }
-    .chat-citations strong { color: #fff; }
-    .chat-suggestions { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.6rem 1rem; background: rgba(0,0,0,0.15); border-top: 1px solid var(--border-subtle); }
-    .btn-suggestion { font-size: 0.75rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--surface-elevated); border: 1px solid var(--border); color: #cbd5e1; cursor: pointer; white-space: nowrap; transition: all 0.15s; }
-    .btn-suggestion:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .chat-input-bar { display: flex; padding: 0.65rem 1rem; background: var(--surface); border-top: 1px solid var(--border-subtle); gap: 0.65rem; }
-    .chat-input { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 1rem; color: #fff; font-size: 0.9rem; outline: none; }
-    .chat-input:focus { border-color: #38bdf8; }
-    .btn-send { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 0.65rem 1.1rem; font-weight: 600; cursor: pointer; }
-    .btn-send:hover { background: var(--accent-hover); }
-    .doc-preview-pane { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border-subtle); overflow: hidden; }
-    .doc-preview-header { padding: 0.65rem 1rem; background: rgba(0,0,0,0.25); border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
-    .doc-badge-approved { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid #059669; border-radius: 999px; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem; }
-    .doc-badge-draft { background: rgba(2,132,199,0.15); color: #38bdf8; border: 1px solid var(--primary); border-radius: 999px; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 700; }
-    .btn-preview-dl { background: #059669; color: #fff; text-decoration: none; border-radius: 6px; padding: 0.4rem 0.85rem; font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; }
-    .btn-preview-dl:hover { background: #047857; }
-    .doc-preview-sheet { flex: 1; overflow-y: auto; padding: 1.5rem; background: #ffffff; color: #1e293b; font-family: 'Times New Roman', serif; font-size: 0.925rem; line-height: 1.35; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); }
-    .gost-header { text-align: center; font-weight: bold; font-size: 0.825rem; margin-bottom: 1rem; text-transform: uppercase; color: #000; }
-    .gost-title { text-align: center; font-size: 1.25rem; font-weight: bold; margin: 0.75rem 0; letter-spacing: 0.05em; color: #000; }
-    .gost-meta-row { display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem; color: #000; }
-    .gost-subject { font-weight: bold; text-indent: 1.25cm; text-align: justify; margin-bottom: 0.75rem; font-size: 0.95rem; color: #000; }
-    .gost-preamble { text-indent: 1.25cm; text-align: justify; margin-bottom: 0.75rem; color: #000; }
-    .gost-cmd { text-align: center; font-weight: bold; margin: 0.5rem 0; font-size: 1rem; color: #000; }
-    .gost-item { text-indent: 1.25cm; text-align: justify; margin-bottom: 0.5rem; color: #000; }
-    .gost-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.825rem; }
-    .gost-table th, .gost-table td { border: 1px solid #475569; padding: 0.4rem 0.6rem; text-align: left; }
-    .gost-table th { background: #f1f5f9; font-weight: bold; text-align: center; }
-    .gost-sig { margin-top: 1.5rem; display: flex; justify-content: space-between; font-weight: bold; color: #000; }
-    .gost-visas { margin-top: 1rem; font-size: 0.8rem; color: #334155; border-top: 1px dashed #cbd5e1; padding-top: 0.5rem; }
-    .search-bar-wrapper { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    .search-input { flex: 1; min-width: 250px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 1rem; color: #fff; font-size: 0.9rem; outline: none; }
-    .search-select { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 1rem; color: #fff; font-size: 0.9rem; outline: none; }
-    .calc-card { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 1.5rem; max-width: 600px; margin: 0 auto; }
-    .calc-row { margin-bottom: 1.25rem; }
-    .calc-row label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-muted); }
-    .calc-input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem; color: #fff; font-size: 0.95rem; }
-    .calc-results { margin-top: 1.5rem; padding: 1rem; border-radius: 6px; background: var(--surface-elevated); border: 1px solid var(--border); }
-    .calc-metric { display: flex; justify-content: space-between; padding: 0.4rem 0; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .calc-metric:last-child { border-bottom: none; }
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 9999; }
-    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; max-width: 420px; width: 90%; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5); text-align: center; }
-    .modal-box h3 { font-size: 1.25rem; margin-bottom: 0.5rem; color: #fff; }
-    .modal-box p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.4; }
-    .pin-input { font-size: 1.5rem; letter-spacing: 0.4rem; text-align: center; width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; color: #fff; margin-bottom: 1rem; outline: none; }
-    .btn-login { width: 100%; background: var(--primary); color: #fff; border: none; border-radius: 6px; padding: 0.75rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
-    .btn-login:hover { background: var(--primary-dark); }
-    .pin-hint { font-size: 0.75rem; color: #64748b; margin-top: 0.75rem; }
 
-    /* FEEDBACK & OBSERVATIONS SYSTEM */
-    .floating-feedback-btn {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      padding: 0.75rem 1.4rem;
-      font-size: 0.9rem;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    /* Top Institutional Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.875rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.0625rem;
       font-weight: 700;
+      color: #ffffff;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-text p {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .header-meta strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.75rem 0.125rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
       cursor: pointer;
-      box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+      margin-bottom: -1px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-btn:focus-visible,
+    .starter-card:focus-visible,
+    .starter-dl:focus-visible,
+    .btn-icon:focus-visible,
+    .btn-send:focus-visible,
+    .btn-reset-session:focus-visible,
+    .btn-tab-action:focus-visible,
+    .btn-copy-msg:focus-visible,
+    .btn-action-tab:focus-visible,
+    .btn-action-dl:focus-visible,
+    .btn-download:focus-visible,
+    .chip-quick-reply:focus-visible,
+    .uploaded-docs-toggle:focus-visible,
+    .uploaded-doc-remove:focus-visible,
+    .btn-notice-action:focus-visible,
+    .btn-notice-dismiss:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-pane {
+      display: none;
+      width: 100%;
+      flex: 1;
+    }
+
+    .tab-pane.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cards & Section Structure */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      max-width: 72ch;
+    }
+
+    .card-metric {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-heading {
+      color: var(--text);
+      margin: 1.5rem 0 0.65rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .section-heading:first-of-type {
+      margin-top: 1rem;
+    }
+
+    /* Contextual Advisor Action Strip */
+    .tab-advisor-banner {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .tab-advisor-info {
+      font-size: 0.84375rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .tab-advisor-info strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .tab-advisor-info code {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.8125rem;
+      color: var(--primary);
+    }
+
+    .tab-advisor-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-tab-action {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--primary);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-tab-action:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* Chat Workspace (Tab 1) */
+    .chat-layout {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      height: calc(100vh - 156px);
+      min-height: 520px;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.25rem 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .msg-row {
+      display: flex;
+      gap: 0.75rem;
+      width: 100%;
+      align-items: flex-start;
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-row.agent {
+      justify-content: flex-start;
+    }
+
+    .msg-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      margin-top: 2px;
+    }
+
+    .msg-bubble {
+      max-width: 88%;
+      padding: 1.125rem 1.35rem;
+      border-radius: var(--radius);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+
+    .msg-row.user .msg-bubble {
+      background: var(--primary);
+      color: #ffffff;
+      border-bottom-right-radius: 2px;
+      padding: 0.75rem 1.1rem;
+    }
+
+    .msg-row.agent .msg-bubble {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-top-left-radius: 2px;
+      padding: 1.35rem 1.5rem;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .msg-lead {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
+    }
+
+    .msg-content {
+      max-width: 78ch;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .msg-content h2,
+    .msg-content h3 {
+      color: var(--text);
+      margin: 1rem 0 0.45rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .msg-content h2:first-child,
+    .msg-content h3:first-child {
+      margin-top: 0;
+    }
+
+    .msg-content h2 { font-size: 1.05rem; }
+    .msg-content h3 { font-size: 0.95rem; }
+    .msg-content p { margin-bottom: 0.65rem; }
+    .msg-content p:last-child { margin-bottom: 0; }
+    .msg-content ul, .msg-content ol {
+      margin: 0.45rem 0 0.8rem 1.35rem;
+      padding: 0;
+    }
+    .msg-content ul:last-child, .msg-content ol:last-child {
+      margin-bottom: 0;
+    }
+    .msg-content li {
+      margin-bottom: 0.38rem;
+      padding-left: 0.15rem;
+      line-height: 1.58;
+    }
+    .msg-content li:last-child {
+      margin-bottom: 0;
+    }
+    .msg-content li::marker {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .msg-content strong { color: var(--text); font-weight: 600; }
+    .msg-row.user .msg-content strong { color: #ffffff; }
+
+    /* Specialty Code Click-to-Copy Highlight */
+    .spec-code {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      z-index: 999;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .floating-feedback-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px -5px rgba(2, 132, 199, 0.65);
-      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
-    }
-    .feedback-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .feedback-stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
       gap: 0.25rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      border-radius: 4px;
+      padding: 0.04rem 0.4rem;
+      margin: 0 0.08rem;
+      font-size: 0.875em;
+      font-weight: 600;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .feedback-stat-val { font-size: 1.8rem; font-weight: 800; color: #fff; line-height: 1.1; }
-    .feedback-stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-    .feedback-item-card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      transition: border-color 0.2s;
+
+    .spec-code:hover {
+      background: #dbeafe;
+      border-color: var(--primary);
     }
-    .feedback-item-card:hover { border-color: var(--primary); }
-    .feedback-item-header {
+
+    .spec-code.copied {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .msg-content code {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      color: var(--primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+    }
+
+    .msg-content pre {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+    }
+
+    .msg-content pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text);
+    }
+
+    .msg-table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .msg-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.84375rem;
+    }
+
+    .msg-content th, .msg-content td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .msg-content th:last-child, .msg-content td:last-child {
+      border-right: none;
+    }
+
+    .msg-content tr:last-child td {
+      border-bottom: none;
+    }
+
+    .msg-content th {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Assistant Message Utility Row (Copy Response) */
+    .msg-tools {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .btn-copy-msg {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.3rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-copy-msg:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn-copy-msg.copied {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .msg-link {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .msg-typing {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Reasoning Accordion */
+    .thought-accordion {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.8125rem;
+    }
+
+    .thought-accordion summary {
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .thought-body {
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: pre-line;
+      line-height: 1.5;
+      font-size: 0.8125rem;
+    }
+
+    /* Agent Action Bar */
+    .agent-actions-bar {
+      display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
+      margin-top: 1rem;
+      padding-top: 0.875rem;
+      border-top: 1px solid var(--border);
     }
-    .badge-sev-critical { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid #ef4444; border-radius: 999px; padding: 0.15rem 0.55rem; font-size: 0.725rem; font-weight: 700; }
-    .badge-sev-important { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid #f59e0b; border-radius: 999px; padding: 0.15rem 0.55rem; font-size: 0.725rem; font-weight: 700; }
-    .badge-sev-suggestion { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid #10b981; border-radius: 999px; padding: 0.15rem 0.55rem; font-size: 0.725rem; font-weight: 700; }
-    .badge-status-new { background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid #0284c7; border-radius: 4px; padding: 0.15rem 0.5rem; font-size: 0.75rem; font-weight: 600; }
-    .badge-status-in_progress { background: rgba(234,179,8,0.15); color: #facc15; border: 1px solid #ca8a04; border-radius: 4px; padding: 0.15rem 0.5rem; font-size: 0.75rem; font-weight: 600; }
-    .badge-status-implemented { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid #16a34a; border-radius: 4px; padding: 0.15rem 0.5rem; font-size: 0.75rem; font-weight: 600; }
-    .badge-status-rejected { background: rgba(148,163,184,0.15); color: #94a3b8; border: 1px solid #64748b; border-radius: 4px; padding: 0.15rem 0.5rem; font-size: 0.75rem; font-weight: 600; }
-    .feedback-text-block { font-size: 0.925rem; color: #f1f5f9; line-height: 1.45; white-space: pre-wrap; }
-    .feedback-expected-block { background: rgba(0,0,0,0.25); border-left: 3px solid #38bdf8; padding: 0.5rem 0.75rem; border-radius: 0 6px 6px 0; font-size: 0.85rem; color: #cbd5e1; }
-    .feedback-context-block { font-size: 0.775rem; color: #64748b; display: flex; gap: 0.5rem; align-items: center; }
+
+    .btn-action-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.8rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-action-tab:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-action-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.8rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-action-dl:hover {
+      background: #ccfbf1;
+      border-color: var(--accent);
+    }
+
+    .btn-icon-svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .starter-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.625rem;
+      margin-top: 1.125rem;
+    }
+
+    .starter-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.95rem;
+      text-align: left;
+      font: inherit;
+      font-size: 0.84375rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .starter-card:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .starter-card-arrow {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      flex-shrink: 0;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .starter-card:hover .starter-card-arrow {
+      color: var(--primary);
+      transform: translateX(2px);
+    }
+
+    .starter-footer {
+      margin-top: 1.125rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .starter-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface-subtle);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.35;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .starter-dl:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    @media (max-width: 640px) {
+      .starter-list {
+        grid-template-columns: 1fr;
+      }
+      .starter-dl {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    /* Suggested Prompts */
+    .quick-replies-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .quick-replies-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-right: 0.2rem;
+    }
+
+    .chip-quick-reply {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78125rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chip-quick-reply:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Input Composer & Uploaded Documents Tray */
+    .composer-wrap {
+      flex-shrink: 0;
+      padding-top: 0.5rem;
+    }
+
+    .uploaded-docs-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+    }
+
+    .uploaded-docs-panel.has-docs {
+      display: block;
+    }
+
+    .uploaded-docs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.48rem 0.75rem;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78125rem;
+      color: var(--text-secondary);
+    }
+
+    .uploaded-docs-panel.collapsed .uploaded-docs-header {
+      border-bottom: none;
+    }
+
+    .uploaded-docs-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .uploaded-docs-toggle {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0.1rem 0.25rem;
+      white-space: nowrap;
+    }
+
+    .uploaded-docs-toggle:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    .uploaded-docs-list {
+      max-height: 152px;
+      overflow-y: auto;
+      padding: 0.4rem 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .uploaded-docs-panel.collapsed .uploaded-docs-list {
+      display: none;
+    }
+
+    .uploaded-doc-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.42rem 0.55rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .uploaded-doc-item.doc-highlight {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .uploaded-doc-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .uploaded-doc-ext {
+      flex-shrink: 0;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 4px;
+      padding: 0.1rem 0.35rem;
+      line-height: 1.3;
+      margin-top: 0.08rem;
+    }
+
+    .uploaded-doc-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .uploaded-doc-name {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.38;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .uploaded-doc-meta {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .uploaded-doc-status {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .uploaded-doc-remove {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+      line-height: 1;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .uploaded-doc-remove:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .uploaded-doc-notice {
+      display: none;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .uploaded-doc-notice.visible {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .uploaded-doc-notice strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .uploaded-doc-notice-text {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .uploaded-doc-notice-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .btn-notice-action {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      border-radius: 4px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-notice-action:hover {
+      background: #dbeafe;
+      border-color: var(--primary);
+    }
+
+    .btn-notice-dismiss {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+      padding: 0.25rem 0.35rem;
+    }
+
+    .btn-notice-dismiss:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .input-bar {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 0.5rem 0.625rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-bar:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1);
+    }
+
+    .btn-icon {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-icon:hover {
+      color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .chat-textarea {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 0.9375rem;
+      padding: 0.35rem 0.25rem;
+      resize: none;
+      min-height: 24px;
+      max-height: 140px;
+      outline: none;
+      line-height: 1.45;
+    }
+
+    .chat-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn-send {
+      background: var(--primary);
+      border: none;
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-send:hover {
+      background: var(--primary-hover);
+    }
+
+    .session-footer {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .session-footer code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-reset-session {
+      background: none;
+      border: none;
+      padding: 0.125rem 0;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .btn-reset-session:hover {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      background: var(--surface);
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table th {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    table.data-table tbody tr:hover {
+      background: var(--surface-subtle);
+    }
+
+    table.data-table td.num,
+    table.data-table th.num {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    table.data-table td.accent-val {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    table.data-table td.ok-val {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    table.data-table tr.summary-row td {
+      background: var(--primary-soft);
+      font-weight: 700;
+      color: var(--text);
+      border-top: 1px solid var(--primary-border);
+    }
+
+    /* Calm Target Row Highlight */
+    .highlight-glow {
+      background: #dbeafe !important;
+      box-shadow: inset 3px 0 0 var(--primary);
+      transition: background-color 0.3s ease;
+    }
+
+    /* Formula Callout (Tab 5) */
+    .formula-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      padding: 0.95rem 1.15rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.25rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .formula-box .formula-expr {
+      display: inline-block;
+      margin: 0.35rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .formula-box .formula-note {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* Document Grid (Tab 3) */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .doc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .doc-box:hover {
+      border-color: var(--primary-border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .doc-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.175rem 0.5rem;
+      border-radius: 4px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      width: fit-content;
+      margin-bottom: 0.6rem;
+    }
+
+    .doc-box h4 {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+      line-height: 1.35;
+    }
+
+    .doc-box p {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      flex: 1;
+      line-height: 1.5;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.475rem 0.875rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      width: fit-content;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-download:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Responsive Mobile Polish */
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 0.75rem 1rem;
+        gap: 0.5rem;
+      }
+
+      .brand-logo {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9375rem;
+      }
+
+      .brand-text h1 {
+        font-size: 0.95rem;
+      }
+
+      .brand-text p {
+        font-size: 0.75rem;
+      }
+
+      .header-meta {
+        width: 100%;
+        padding-top: 0.4rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.75rem;
+      }
+
+      .nav-bar {
+        position: relative;
+      }
+
+      .nav-inner {
+        padding: 0 1rem;
+        gap: 1.125rem;
+        -webkit-overflow-scrolling: touch;
+        scroll-padding-right: 1.5rem;
+        mask-image: linear-gradient(to right, black calc(100% - 28px), transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, black calc(100% - 28px), transparent 100%);
+      }
+
+      .tab-btn {
+        padding: 0.65rem 0.125rem;
+        font-size: 0.8125rem;
+        flex-shrink: 0;
+      }
+
+      main {
+        padding: 1rem;
+      }
+
+      .card {
+        padding: 1rem;
+      }
+
+      .chat-layout {
+        height: auto;
+        min-height: calc(100dvh - 196px);
+      }
+
+      .chat-stream {
+        padding-bottom: 0.75rem;
+      }
+
+      .msg-avatar {
+        display: none;
+      }
+
+      .msg-bubble,
+      .msg-row.agent .msg-bubble {
+        padding: 0.95rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .msg-lead {
+        font-size: 1.0625rem;
+        margin-bottom: 0.375rem;
+      }
+
+      .starter-list {
+        margin-top: 0.875rem;
+        gap: 0.5rem;
+      }
+
+      .starter-card {
+        padding: 0.65rem 0.85rem;
+        font-size: 0.84375rem;
+      }
+
+      .starter-footer {
+        margin-top: 0.875rem;
+        padding-top: 0.75rem;
+      }
+
+      .starter-dl {
+        padding: 0.45rem 0.75rem;
+      }
+
+      .input-bar {
+        align-items: center;
+      }
+
+      .chat-textarea {
+        font-size: 0.875rem;
+        min-height: 38px;
+        line-height: 1.35;
+        padding: 0.25rem 0.15rem;
+      }
+
+      .session-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.25rem 0.5rem;
+        font-size: 0.6875rem;
+        margin-top: 0.45rem;
+      }
+
+      .session-footer-hint {
+        color: var(--text-muted);
+        line-height: 1.35;
+      }
+
+      .btn-reset-session {
+        font-size: 0.6875rem;
+        white-space: nowrap;
+      }
+
+      .tab-advisor-actions {
+        width: 100%;
+      }
+
+      .btn-tab-action {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
+      .btn-action-tab,
+      .btn-action-dl {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .msg-tools {
+        justify-content: flex-start;
+      }
+
+      .uploaded-doc-notice-text {
+        min-width: 0;
+      }
+
+      .doc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
 
+  <!-- Header -->
   <header>
-    <div class="brand-title">
-      <span style="font-size: 1.5rem;">🏛️</span>
-      <div>
-        ФБУН ЦНИИ Эпидемиологии Роспотребнадзора
-        <span class="brand-sub">Институциональная База Знаний и Экспертный AI-Консультант (Spring Boot 3 / DeepSeek)</span>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">Ц</div>
+        <div class="brand-text">
+          <h1>ФБУН ЦНИИ Эпидемиологии Роспотребнадзора</h1>
+          <p>Образовательный центр · Ординатура и аспирантура</p>
+        </div>
       </div>
-    </div>
-    <div id="authStatusBadge" class="auth-badge" onclick="showAuthModal()">
-      <span>🔒</span> <span id="authBadgeText">Авторизован: 152-ФЗ Активен</span>
+      <div class="header-meta">
+        <span>Нормативная база: <strong id="normativeCount">1 697</strong> актов</span>
+      </div>
     </div>
   </header>
 
-  <nav class="nav-tabs" role="tablist">
-    <button class="nav-tab active" onclick="switchTab('tab-generator')">📄 15 Документов пакета (ГОСТ)</button>
-    <button class="nav-tab" onclick="switchTab('tab-chat')">🤖 AI-Консультант (DeepSeek)</button>
-    <button class="nav-tab" onclick="switchTab('tab-catalog')">📚 Нормативная база (1 697 актов)</button>
-    <button class="nav-tab" onclick="switchTab('tab-calculator')">📊 Калькулятор нагрузки ППС</button>
-    <button class="nav-tab" onclick="switchTab('tab-feedback')">📝 Журнал замечаний (Пилот)</button>
+  <!-- Navigation Tabs -->
+  <nav class="nav-bar" aria-label="Разделы рабочего места">
+    <div class="nav-inner">
+      <button class="tab-btn active" data-tab="tab-chat" onclick="showTab('tab-chat', this)">Советник</button>
+      <button class="tab-btn" data-tab="tab-students" onclick="showTab('tab-students', this)">Ординаторы и аспиранты</button>
+      <button class="tab-btn" data-tab="tab-docflow" onclick="showTab('tab-docflow', this)">Документооборот ГОСТ</button>
+      <button class="tab-btn" data-tab="tab-faculty" onclick="showTab('tab-faculty', this)">Кафедры и базы</button>
+      <button class="tab-btn" data-tab="tab-kcp" onclick="showTab('tab-kcp', this)">Нормативы КЦП 2027</button>
+    </div>
   </nav>
 
   <main>
-    <!-- TAB 1: 15 ГОСТ ДОКУМЕНТОВ -->
-    <section id="tab-generator" class="tab-content active">
-      <div class="banner-download">
-        <div class="banner-text">
-          <h2>Сводный пакет институциональных документов (2026–2027)</h2>
-          <p>Все 15 регламентов, протоколов УМС, приказов и учебных планов по ГОСТ Р 7.0.97-2016 в одном архиве.</p>
-        </div>
-        <a id="btnArchiveDl" href="/api/download/archive" class="btn-download-all" download>
-          <span>📥</span> Скачать весь пакет (.ZIP) — 538 КБ
-        </a>
-      </div>
+    <!-- TAB 1: ADVISOR CHAT -->
+    <div id="tab-chat" class="tab-pane active">
+      <div class="chat-layout">
 
-      <div class="grid-cards" id="benchmarkDocsGrid">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
+        <div id="chatStream" class="chat-stream">
+          <!-- Greeting -->
+          <div class="msg-row agent">
+            <div class="msg-avatar" aria-hidden="true">Ц</div>
+            <div class="msg-bubble">
+              <div class="msg-content">
+                <p class="msg-lead">Здравствуйте! Чем помочь?</p>
+                <p>Опишите задачу своими словами — я найду нужные нормативные акты, сверю данные и подготовлю документ по ГОСТ. Файл можно прикрепить скрепкой рядом с полем ввода.</p>
+              </div>
 
-    <!-- TAB 2: АГЕНТ ВЕРСТКИ И ПРАВОК ДОКУМЕНТОВ (SPLIT-VIEW) -->
-    <section id="tab-chat" class="tab-content">
-      <div class="agent-workspace">
-        
-        <!-- ЛЕВАЯ ПАНЕЛЬ: ДИАЛОГ С АГЕНТОМ И УПРАВЛЕНИЕ -->
-        <div class="agent-chat-pane">
-          <div class="agent-toolbar">
-            <label class="approved-label" title="Если включено — агент использует строго утвержденный образец без вариативности">
-              <input type="checkbox" id="approvedCheckbox" class="approved-checkbox" checked onchange="toggleApprovedStandard()">
-              <span>✓ Утвержденный образец</span>
-            </label>
-            <div style="display: flex; gap: 0.5rem; align-items: center;">
-              <select id="quickTemplateSelect" class="search-select" style="padding: 0.3rem 0.6rem; font-size: 0.775rem; max-width: 210px;" onchange="selectPredefinedTemplate()">
-                <option value="">Образцы Образовательного центра...</option>
-                <option value="TPL-APPROVED-ADMISSION-RESIDENCY">Зачисление в ординатуру (32.08.12)</option>
-                <option value="TPL-APPROVED-GIA-ADMISSION">Допуск к ГИА ординаторов</option>
-                <option value="TPL-APPROVED-UMS-PROTOCOL">Протокол УМС института</option>
-                <option value="TPL-APPROVED-ASPIRANTURA-THEME">Темы диссертаций аспирантов</option>
-                <option value="TPL-APPROVED-PRACTICE-ORDER">Направление на практику</option>
-                <option value="TPL-APPROVED-STAFFING-WORKLOAD">Справка о нагрузке ППС</option>
-              </select>
-              <button class="btn-upload-tpl" onclick="openUploadModal()">
-                <span>📤</span> Загрузить образец
-              </button>
-            </div>
-          </div>
+              <div class="starter-list">
+                <button type="button" class="starter-card" data-prompt="Прикрепить приказ PDF и сверить контингент" onclick="sendQuickReply(this.getAttribute('data-prompt') || this.innerText)">
+                  <span>Прикрепить приказ PDF и сверить контингент</span>
+                  <span class="starter-card-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="starter-card" data-prompt="Подготовить проект приказа по ГОСТ" onclick="sendQuickReply(this.getAttribute('data-prompt') || this.innerText)">
+                  <span>Подготовить проект приказа по ГОСТ</span>
+                  <span class="starter-card-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="starter-card" data-prompt="Рассчитать нагрузку и КЦП на 2027 год" onclick="sendQuickReply(this.getAttribute('data-prompt') || this.innerText)">
+                  <span>Рассчитать нагрузку и КЦП на 2027 год</span>
+                  <span class="starter-card-arrow" aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="starter-card" data-prompt="Показать распределение контингента по кафедрам" onclick="sendQuickReply(this.getAttribute('data-prompt') || this.innerText)">
+                  <span>Показать распределение контингента по кафедрам</span>
+                  <span class="starter-card-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
 
-          <div class="chat-messages" id="chatMessages">
-            <div class="chat-msg assistant">
-              Здравствуйте! Я — <strong>Агент документов Образовательного центра (Ординатура и Аспирантура) ФБУН ЦНИИ Эпидемиологии</strong>.
-              <br><br>
-              Моя задача — подготовка официальной учебно-организационной и научно-аттестационной документации:
-              <br>• <strong>Ординатура:</strong> 32.08.12 «Эпидемиология», 31.08.35 «Инфекционные болезни», 31.08.19 «Педиатрия» (объем 120 з.е. / 4 320 ч.);
-              <br>• <strong>Аспирантура:</strong> 3.2.2 «Эпидемиология», 3.1.22 «Инфекционные болезни»;
-              <br>• <strong>Инструменты:</strong> утвержденные эталоны приказов, протоколов УМС и допусков к ГИА, авторская верстка расписаний экзаменов, интерактивные правки на лету.
-            </div>
-          </div>
-
-          <div class="chat-suggestions">
-            <button class="btn-suggestion" onclick="askSuggestion('Подготовь приказ о зачислении в ординатуру по специальности 32.08.12 Эпидемиология')">🎓 Зачисление в ординатуру</button>
-            <button class="btn-suggestion" onclick="askSuggestion('Сверстай расписание зимней экзаменационной сессии для групп 25ОЭ и 26ОЭ с 25.01 по 25.02')">📅 Сверстать расписание сессии</button>
-            <button class="btn-suggestion" onclick="askSuggestion('Составь приказ о допуске к ГИА ординаторов 2 года обучения')">📜 Допуск к ГИА (3 этапа)</button>
-            <button class="btn-suggestion" onclick="askSuggestion('Сформируй протокол заседания Учебно-методического совета УМС по утверждению РПД')">🏛️ Протокол УМС</button>
-            <button class="btn-suggestion" onclick="askSuggestion('Подготовь приказ об утверждении тем диссертаций аспирантов 1 года')">🔬 Темы диссертаций</button>
-          </div>
-
-          <div class="chat-input-bar">
-            <input type="text" id="chatInput" class="chat-input" placeholder="Команда агенту или правка («замени врача на...», «добавь пункт...»)" onkeydown="if(event.key==='Enter') sendChatMessage()">
-            <button class="btn-send" onclick="sendChatMessage()">Исполнить</button>
-          </div>
-        </div>
-
-        <!-- ПРАВАЯ ПАНЕЛЬ: ЖИВОЙ ПРЕДПРОСМОТР ДОКУМЕНТА (ГОСТ Р 7.0.97-2016) -->
-        <div class="doc-preview-pane">
-          <div class="doc-preview-header">
-            <div style="display: flex; align-items: center; gap: 0.6rem;">
-              <span id="previewBadge" class="doc-badge-approved">✓ Утвержденный образец</span>
-              <span id="previewVersion" style="font-size: 0.8rem; color: #94a3b8; font-weight: 600;">v1</span>
-            </div>
-            <div style="display: flex; gap: 0.5rem; align-items: center;">
-              <button id="btnApproveCurrent" class="btn-upload-tpl" style="background: rgba(16,185,129,0.2); border: 1px solid #059669; color: #34d399;" onclick="markCurrentAsApproved()" title="Зафиксировать текущую редакцию как утвержденный эталон">
-                ✓ Утвердить редакцию
-              </button>
-              <a id="btnPreviewDownload" href="#" class="btn-preview-dl" download="Документ_ГОСТ.docx">
-                📥 Скачать .DOCX
-              </a>
-            </div>
-          </div>
-
-          <div class="doc-preview-sheet" id="docPreviewSheet">
-            <!-- Живой рендеринг документа ГОСТ -->
-            <div class="gost-header">
-              ФЕДЕРАЛЬНАЯ СЛУЖБА ПО НАДЗОРУ В СФЕРЕ ЗАЩИТЫ ПРАВ ПОТРЕБИТЕЛЕЙ И БЛАГОПОЛУЧИЯ ЧЕЛОВЕКА<br>
-              ФЕДЕРАЛЬНОЕ БЮДЖЕТНОЕ УЧРЕЖДЕНИЕ НАУКИ «ЦЕНТРАЛЬНЫЙ НАУЧНО-ИССЛЕДОВАТЕЛЬСКИЙ ИНСТИТУТ ЭПИДЕМИОЛОГИИ»
-            </div>
-            <div class="gost-title" id="gostDocType">ПРИКАЗ</div>
-            <div class="gost-meta-row">
-              <span id="gostDate">«15» ноября 2026 г.</span>
-              <span id="gostNumber" style="text-align: right;">№ 14-ЭПИД<br>г. Москва</span>
-            </div>
-            <div class="gost-subject" id="gostSubject">
-              О проведении неотложных противоэпидемических мероприятий при выявлении кори в терапевтическом отделении
-            </div>
-            <div class="gost-preamble" id="gostPreamble">
-              В связи с выявлением случая заболевания с подозрением на корь у пациента, в целях локализации очага и в строгом соответствии с Федеральным законом № 52-ФЗ, разделом XVIII СанПиН 3.3686-21 и СанПиН 2.1.3678-20:
-            </div>
-            <div class="gost-cmd">ПРИКАЗЫВАЮ:</div>
-            <div id="gostItemsContainer">
-              <div class="gost-item">1. Изолировать пациента с симптомами кори в мельцеровский бокс до 4-го дня от появления сыпи.</div>
-              <div class="gost-item">2. Передать телефонное извещение в течение 2 часов, письменное по форме 058/у — в течение 12 часов.</div>
-              <div class="gost-item">3. Провести экстренную вакцинацию контактных лиц в первые 72 часа от момента контакта.</div>
-              <div class="gost-item">4. Установить непрерывное медицинское наблюдение за контактными на срок 21 день.</div>
-            </div>
-            <div id="gostTableContainer"></div>
-            <div class="gost-sig">
-              <span id="gostHeadDoctor">Директор института / Главный врач</span>
-              <span>_________________ / Подпись /</span>
-            </div>
-            <div class="gost-visas" id="gostVisas">
-              СОГЛАСОВАНО: Госпитальный эпидемиолог _________________ / Е.В. Семенова /
+              <div class="starter-footer">
+                <a href="/crie/api/download/crie_documents_2026_2027.zip" class="starter-dl" download>
+                  <svg class="btn-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Скачать пакет готовых документов (ZIP, 550 КБ)</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-      </div>
-    </section>
+        <!-- Input Bar with Attach Button & Uploaded Docs Tray -->
+        <div class="composer-wrap">
+          <div id="uploadedDocsPanel" class="uploaded-docs-panel" aria-live="polite"></div>
+          <div id="uploadNotice" class="uploaded-doc-notice" role="status" aria-live="polite"></div>
+          <div class="input-bar">
+            <input type="file" id="fileInput" style="display: none;" onchange="uploadFile(this.files[0])" accept=".docx,.doc,.pdf,.xlsx,.xls,.txt">
+            <button class="btn-icon" title="Прикрепить документ (.docx, .pdf, .xlsx, .txt)" aria-label="Прикрепить документ" onclick="document.getElementById('fileInput').click()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <textarea id="chatInput" class="chat-textarea" rows="1" placeholder="Задайте вопрос или поручите составить документ..." onkeydown="handleKeyDown(event)"></textarea>
+            <button class="btn-send" onclick="sendMessage()" title="Отправить" aria-label="Отправить сообщение">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </div>
 
-    <!-- TAB 3: НОРМАТИВНАЯ БАЗА (1697) -->
-    <section id="tab-catalog" class="tab-content">
-      <div class="search-bar-wrapper">
-        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по 1 697 нормативным документам, РПД, ФГОС..." oninput="debounceSearch()">
-        <select id="categorySelect" class="search-select" onchange="performSearch()">
-          <option value="all">Все категории документов</option>
-        </select>
-      </div>
-
-      <div class="grid-cards" id="normativeDocsGrid">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- TAB 4: КАЛЬКУЛЯТОР НАГРУЗКИ -->
-    <section id="tab-calculator" class="tab-content">
-      <div class="calc-card">
-        <h2 style="font-size: 1.15rem; margin-bottom: 1rem; color: #fff;">Калькулятор соответствия кадрового обеспечения ФГОС ВО</h2>
-        <div class="calc-row">
-          <label>Количество обучающихся (ординаторы и аспиранты):</label>
-          <input type="number" id="calcStudents" class="calc-input" value="45" oninput="recalculateWorkload()">
-        </div>
-        <div class="calc-row">
-          <label>Численность научно-педагогических работников (ППС):</label>
-          <input type="number" id="calcFaculty" class="calc-input" value="17" oninput="recalculateWorkload()">
-        </div>
-        <div class="calc-results" id="calcResults">
-          <!-- Filled by JS -->
+          <div class="session-footer">
+            <span class="session-footer-hint">Диалог сохраняется только в этом браузере</span>
+            <button type="button" class="btn-reset-session" onclick="resetSession()">Начать новый диалог</button>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- TAB 5: ЖУРНАЛ ЗАМЕЧАНИЙ И ПРЕДЛОЖЕНИЙ (ПИЛОТНАЯ ЭКСПЛУАТАЦИЯ) -->
-    <section id="tab-feedback" class="tab-content">
-      <div class="banner-download" style="background: linear-gradient(135deg, rgba(2,132,199,0.15) 0%, rgba(15,23,42,0.6) 100%);">
-        <div class="banner-text">
-          <h2>Журнал замечаний и калибровки системы (Пилотная эксплуатация)</h2>
-          <p>Все замечания экспертов, неточности в ГОСТе, формулировках шаблонов или ответах Агента накапливаются на сервере для систематического анализа.</p>
+    <!-- TAB 2: STUDENTS REGISTRY (ORDINATURA & ASPIRANTURA) -->
+    <div id="tab-students" class="tab-pane">
+      <div class="card">
+        <div class="tab-advisor-banner">
+          <div class="tab-advisor-info">
+            <strong>Сводка контингента:</strong> данные выверены по реестрам Образовательного центра (50 ординаторов, 22 аспиранта).
+          </div>
+          <div class="tab-advisor-actions">
+            <button class="btn-tab-action" onclick="askAdvisor('Проведи полный структурный анализ контингента ординаторов института (50 чел.) и сравни с нормативами ФГОС ВО')">Анализ контингента</button>
+            <button class="btn-tab-action" onclick="askAdvisor('Каков норматив годовой нагрузки преподавателей на одного ординатора по Порядку № 301?')">Расчёт нагрузки ППС</button>
+          </div>
         </div>
-        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-          <button class="btn-download-all" style="background: #0284c7; cursor: pointer; border: none;" onclick="openFeedbackModal()">
-            <span>➕</span> Зафиксировать замечание
-          </button>
-          <a id="btnFeedbackExport" href="/api/feedback/export" class="btn-download-all" style="background: #059669;" download>
-            <span>📥</span> Выгрузить реестр (.CSV)
+
+        <div class="card-title">
+          <span>Контингент обучающихся на 2026/2027 учебный год</span>
+          <span class="card-metric">Всего: 50 ординаторов, 22 аспиранта</span>
+        </div>
+
+        <h3 class="section-heading">1. Программы ординатуры (120 з.е. / 4 320 академических часов)</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Код и наименование специальности</th>
+                <th>Учебные группы</th>
+                <th class="num">1 год</th>
+                <th class="num">2 год (выпуск)</th>
+                <th class="num">Итого</th>
+                <th>Куратор программы</th>
+                <th>Клиническая база</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-32-08-12">
+                <td><strong>32.08.12 «Эпидемиология»</strong></td>
+                <td>25ОЭ, 26ОЭ</td>
+                <td class="num">12 чел.</td>
+                <td class="num">11 чел.</td>
+                <td class="num accent-val">23 чел.</td>
+                <td>академик РАН, д.м.н. Малеев В.В.</td>
+                <td>ГБУЗ «ИКБ № 2 ДЗМ» (120 коек)</td>
+              </tr>
+              <tr id="row-31-08-35">
+                <td><strong>31.08.35 «Инфекционные болезни»</strong></td>
+                <td>25ОИ, 26ОИ</td>
+                <td class="num">7 чел.</td>
+                <td class="num">7 чел.</td>
+                <td class="num accent-val">14 чел.</td>
+                <td>По данным приказов и реестра ОЦ</td>
+                <td>ГБУЗ «ИКБ № 1 ДЗМ» (150 коек)</td>
+              </tr>
+              <tr id="row-31-08-19">
+                <td><strong>31.08.19 «Педиатрия»</strong></td>
+                <td>25ОП, 26ОП</td>
+                <td class="num">7 чел.</td>
+                <td class="num">6 чел.</td>
+                <td class="num accent-val">13 чел.</td>
+                <td>член-корр. РАН, д.м.н. Горелов А.В.</td>
+                <td>ГБУЗ «ДГКБ св. Владимира ДЗМ» (80 коек)</td>
+              </tr>
+              <tr class="summary-row">
+                <td colspan="2">Итого ординатура</td>
+                <td class="num">26 чел.</td>
+                <td class="num">24 чел.</td>
+                <td class="num accent-val">50 чел.</td>
+                <td colspan="2">Трудоёмкость: 120 з.е. (4 320 академических часов)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="section-heading">2. Программы аспирантуры (научные специальности ВАК)</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Научная специальность ВАК</th>
+                <th>Срок освоения</th>
+                <th class="num">1 год</th>
+                <th class="num">2 год</th>
+                <th class="num">3 год (выпуск)</th>
+                <th class="num">Всего</th>
+                <th>Диссертационный совет</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-vak-3-2-2">
+                <td><strong>3.2.2 «Эпидемиология»</strong></td>
+                <td>3 года (очно)</td>
+                <td class="num">4 чел.</td>
+                <td class="num">4 чел.</td>
+                <td class="num">3 чел.</td>
+                <td class="num accent-val">11 чел.</td>
+                <td>Д 208.114.01 при ФБУН ЦНИИЭ</td>
+              </tr>
+              <tr id="row-vak-3-1-22">
+                <td><strong>3.1.22 «Инфекционные болезни»</strong></td>
+                <td>3 года (очно)</td>
+                <td class="num">4 чел.</td>
+                <td class="num">3 чел.</td>
+                <td class="num">4 чел.</td>
+                <td class="num accent-val">11 чел.</td>
+                <td>Д 208.114.01 при ФБУН ЦНИИЭ</td>
+              </tr>
+              <tr class="summary-row">
+                <td colspan="2">Итого аспирантура</td>
+                <td class="num">8 чел.</td>
+                <td class="num">7 чел.</td>
+                <td class="num">7 чел.</td>
+                <td class="num accent-val">22 чел.</td>
+                <td>По данным приказов и реестра ОЦ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: ANNUAL DOCFLOW 2026/2027 (15 GOST DOCUMENTS) -->
+    <div id="tab-docflow" class="tab-pane">
+      <div class="card">
+        <div class="tab-advisor-banner">
+          <div class="tab-advisor-info">
+            <strong>Экспертиза документов:</strong> 15 официальных актов проверены на соответствие ГОСТ Р 7.0.97-2016.
+          </div>
+          <div class="tab-advisor-actions">
+            <button class="btn-tab-action" onclick="askAdvisor('Проведи комплексный аудит соответствия 15 утвержденных документов требованиям ГОСТ Р 7.0.97-2016')">Аудит ГОСТ</button>
+            <button class="btn-tab-action" onclick="askAdvisor('Какие ключевые решения зафиксированы в Протоколе УМС № 10/26 от 14.10.2026 по сессии?')">Разбор Протокола № 10/26</button>
+          </div>
+        </div>
+
+        <div class="card-title">
+          <span>Годовой документооборот Образовательного центра (2026/2027 уч. год)</span>
+          <a href="/crie/api/download/crie_documents_2026_2027.zip" class="btn-download" download>
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Скачать полный пакет (.zip, 550 КБ)
           </a>
         </div>
-      </div>
+        <p class="card-subtitle">
+          Все документы составлены по ГОСТ Р 7.0.97-2016, согласованы Учёным советом института и содержат официальные реквизиты.
+        </p>
 
-      <!-- СТАТИСТИКА ЗАМЕЧАНИЙ -->
-      <div class="feedback-stats-grid" id="feedbackStatsGrid">
-        <div class="feedback-stat-card">
-          <div class="feedback-stat-val" id="statTotalFeedback">0</div>
-          <div class="feedback-stat-label">Всего замечаний</div>
-        </div>
-        <div class="feedback-stat-card">
-          <div class="feedback-stat-val" style="color: #38bdf8;" id="statNewFeedback">0</div>
-          <div class="feedback-stat-label">Новые (требуют анализа)</div>
-        </div>
-        <div class="feedback-stat-card">
-          <div class="feedback-stat-val" style="color: #facc15;" id="statInProgressFeedback">0</div>
-          <div class="feedback-stat-label">В работе</div>
-        </div>
-        <div class="feedback-stat-card">
-          <div class="feedback-stat-val" style="color: #4ade80;" id="statImplementedFeedback">0</div>
-          <div class="feedback-stat-label">Учтено / Внедрено</div>
-        </div>
-      </div>
+        <div class="doc-grid">
+          <div class="doc-box">
+            <span class="doc-tag">Протокол УМС</span>
+            <h4>Протокол заседания УМС № 9/26 от 09.09.2026</h4>
+            <p>Утверждение образовательных программ ординатуры, рабочих программ дисциплин и модуля искусственного интеллекта.</p>
+            <a href="/crie/api/download/01_Протокол_УМС_9_26_от_09_09_2026.docx" class="btn-action-dl" download>
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Скачать DOCX</span>
+            </a>
+          </div>
 
-      <!-- ПАНЕЛЬ ФИЛЬТРОВ -->
-      <div class="search-bar-wrapper">
-        <select id="feedbackFilterStatus" class="search-select" onchange="loadFeedbackRegistry()">
-          <option value="all">Все статусы</option>
-          <option value="new">Новые</option>
-          <option value="in_progress">В работе</option>
-          <option value="implemented">Учтено / Реализовано</option>
-          <option value="rejected">Отклонено</option>
-        </select>
-        <select id="feedbackFilterCategory" class="search-select" onchange="loadFeedbackRegistry()">
-          <option value="all">Все категории замечаний</option>
-          <option value="Ошибка в шаблоне / ГОСТ">Ошибка в шаблоне / ГОСТ</option>
-          <option value="Неточность в формулировке">Неточность в формулировке</option>
-          <option value="Вопрос по ФГОС / нормативной базе">Вопрос по ФГОС / нормативной базе</option>
-          <option value="Замечание по поведению Агента">Замечание по поведению Агента</option>
-          <option value="Удобство интерфейса (UX/UI)">Удобство интерфейса (UX/UI)</option>
-          <option value="Предложение нового документа">Предложение нового документа</option>
-          <option value="Общее замечание">Общее замечание</option>
-        </select>
-        <button class="btn-send" style="padding: 0.65rem 1.25rem;" onclick="loadFeedbackRegistry()">🔄 Обновить</button>
-      </div>
+          <div class="doc-box">
+            <span class="doc-tag">Протокол УМС</span>
+            <h4>Протокол заседания УМС № 10/26 от 14.10.2026</h4>
+            <p>Утверждение календарного учебного графика зимней экзаменационной сессии (25.01–25.02.2027) для групп 25ОЭ и 26ОЭ.</p>
+            <a href="/crie/api/download/02_Протокол_УМС_10_26_от_14_10_2026.docx" class="btn-action-dl" download>
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Скачать DOCX</span>
+            </a>
+          </div>
 
-      <!-- СПИСОК ЗАМЕЧАНИЙ -->
-      <div id="feedbackListContainer">
-        <!-- Rendered by JS -->
+          <div class="doc-box">
+            <span class="doc-tag">Приказ директора</span>
+            <h4>Приказ о формировании комиссий ГЭК на 2027 год</h4>
+            <p>Утверждение составов Государственных экзаменационных комиссий. Норматив остепенённости кафедр выдержан (88.2% ≥ 70%).</p>
+            <a href="/crie/api/download/03_Приказ_о_формировании_комиссий_на_2027_год.docx" class="btn-action-dl" download>
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Скачать DOCX</span>
+            </a>
+          </div>
+
+          <div class="doc-box">
+            <span class="doc-tag">Расписание</span>
+            <h4>Расписание зимней сессии 2026/2027</h4>
+            <p>График экзаменов и зачётов по общей эпидемиологии, ИСМП и молекулярной диагностике для ординаторов.</p>
+            <a href="/crie/api/download/04_Расписание_зимней_сессии_2026_2027.docx" class="btn-action-dl" download>
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Скачать DOCX</span>
+            </a>
+          </div>
+
+          <div class="doc-box">
+            <span class="doc-tag">Учебные планы</span>
+            <h4>Учебные планы ординатуры 2026/2027</h4>
+            <p>Базисные учебные планы по эпидемиологии (32.08.12), педиатрии (31.08.19) и инфекционным болезням (31.08.35).</p>
+            <a href="/crie/api/download/05_Учебные_планы_ординатура_2026_2027.docx" class="btn-action-dl" download>
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Скачать DOCX</span>
+            </a>
+          </div>
+
+          <div class="doc-box">
+            <span class="doc-tag">Кадры и нагрузка</span>
+            <h4>Справка о кадровом обеспечении и нагрузке ППС</h4>
+            <p>Расчёт годовой нагрузки профессорско-преподавательского состава (750–900 ч/год на полную ставку).</p>
+            <a href="/crie/api/download/06_Справка_о_нагрузке_и_кадровом_обеспечении.docx" class="btn-action-dl" download>
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Скачать DOCX</span>
+            </a>
+          </div>
+
+          <div class="doc-box">
+            <span class="doc-tag">Локальный регламент</span>
+            <h4>Положение о ГИА в ординатуре</h4>
+            <p>Порядок проведения государственной итоговой аттестации выпускников ординатуры по стандартам ФГОС ВО.</p>
+            <a href="/crie/api/download/07_07_Положение_о_ГИА_в_ординатуре.docx" class="btn-action-dl" download>
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Скачать DOCX</span>
+            </a>
+          </div>
+
+          <div class="doc-box">
+            <span class="doc-tag">Локальный регламент</span>
+            <h4>Положение об ЭИОС института</h4>
+            <p>Регламент функционирования электронной информационно-образовательной среды и личных кабинетов обучающихся.</p>
+            <a href="/crie/api/download/07_06_Положение_об_ЭИОС.docx" class="btn-action-dl" download>
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Скачать DOCX</span>
+            </a>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
+
+    <!-- TAB 4: FACULTY & CLINICAL BASES -->
+    <div id="tab-faculty" class="tab-pane">
+      <div class="card">
+        <div class="tab-advisor-banner">
+          <div class="tab-advisor-info">
+            <strong>Кадровый и клинический потенциал:</strong> 17 преподавателей (остепенённость 88.2%), 3 клинические базы (350 коек), 14 наставников.
+          </div>
+          <div class="tab-advisor-actions">
+            <button class="btn-tab-action" onclick="askAdvisor('Проверь соответствие клинических баз (ИКБ № 2, ДГКБ св. Владимира, ИКБ № 1) требованиям Приказа Минздрава № 771н')">Экспертиза баз по № 771н</button>
+            <button class="btn-tab-action" onclick="askAdvisor('Какова доля остепененности ППС института (88.2%) и соответствует ли она лицензионным нормативам?')">Аудит остепенённости ППС</button>
+          </div>
+        </div>
+
+        <div class="card-title">
+          <span>Профессорско-преподавательский состав и клинические базы</span>
+          <span class="card-metric">Остепенённость: 88.2% (ФГОС ≥ 70%)</span>
+        </div>
+
+        <h3 class="section-heading">1. Руководящий состав кафедр и Образовательного центра</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ФИО</th>
+                <th>Должность и учёная степень</th>
+                <th>Кафедра / подразделение</th>
+                <th>Профиль и научное руководство</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-faculty-gorelov">
+                <td><strong>Горелов Александр Васильевич</strong></td>
+                <td>Руководитель Образовательного центра, член-корр. РАН, д.м.н., профессор</td>
+                <td>Кафедра педиатрии и детских инфекций</td>
+                <td>Руководство ординаторами (25ОП, 26ОП) и аспирантами. Главный специалист.</td>
+              </tr>
+              <tr id="row-faculty-maleev">
+                <td><strong>Малеев Виктор Васильевич</strong></td>
+                <td>Заведующий кафедрой, академик РАН, д.м.н., профессор</td>
+                <td>Кафедра эпидемиологии и доказательной медицины</td>
+                <td>Куратор ординатуры 32.08.12 (группы 25ОЭ, 26ОЭ). Председатель диссовета.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="section-heading">2. Клинические базы и коечный фонд (Приказ Минздрава № 771н)</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Медицинская организация</th>
+                <th class="num">Профильный коечный фонд</th>
+                <th>Врачи-наставники</th>
+                <th>Закреплённые специальности</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-base-ikb2">
+                <td><strong>ГБУЗ «ИКБ № 2 ДЗМ»</strong></td>
+                <td class="num">120 коек</td>
+                <td>6 аккредитованных врачей</td>
+                <td>32.08.12 «Эпидемиология», ВИЧ-инфекция, природно-очаговые инфекции</td>
+              </tr>
+              <tr id="row-base-dgkb">
+                <td><strong>ГБУЗ «ДГКБ св. Владимира ДЗМ»</strong></td>
+                <td class="num">80 коек</td>
+                <td>4 аккредитованных врача</td>
+                <td>31.08.19 «Педиатрия», воздушно-капельные инфекции, корь</td>
+              </tr>
+              <tr id="row-base-ikb1">
+                <td><strong>ГБУЗ «ИКБ № 1 ДЗМ»</strong></td>
+                <td class="num">150 коек</td>
+                <td>4 аккредитованных врача</td>
+                <td>31.08.35 «Инфекционные болезни», гепатиты, особо опасные инфекции</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: KCP 2027 CANON -->
+    <div id="tab-kcp" class="tab-pane">
+      <div class="card">
+        <div class="tab-advisor-banner">
+          <div class="tab-advisor-info">
+            <strong>Канон расчёта КЦП:</strong> официальная формула п. 12 Порядка № 824 <code>З_ij = КЦпр_ij × (1 + T_j) + РГ_j</code>.
+          </div>
+          <div class="tab-advisor-actions">
+            <button class="btn-tab-action" onclick="askAdvisor('Обоснуй нормативную правомерность заявки института на 41 место КЦП на 2027 год по п. 12 Порядка № 824')">Обоснование заявки (41 место)</button>
+            <button class="btn-tab-action" onclick="askAdvisor('Проведи сценарный расчет предельного КЦП по эпидемиологии при увеличении темпа прироста Tj до 10%')">Сценарное моделирование</button>
+          </div>
+        </div>
+
+        <div class="card-title">
+          <span>Нормативный канон расчёта КЦП 2027 (п. 12 Порядка № 824)</span>
+          <a href="/crie/api/download/raschet_kcp_2027_2026-11-17.docx" class="btn-download" download>
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Скачать официальный расчёт (.docx, 40 КБ)
+          </a>
+        </div>
+
+        <div class="formula-box">
+          <strong>Официальная формула п. 12 Порядка конкурса (Приказ Минобрнауки РФ № 824 / 842):</strong><br>
+          <span class="formula-expr">З_ij = КЦпр_ij × (1 + T_j) + РГ_j</span>
+          <span class="formula-note">
+            КЦпр_ij — фактически выделенные места 2026 г. · T_j — темп прироста мест в РФ по Приложениям № 2 (базовый сценарный 0.05) · РГ_j — расчётный размер группы
+          </span>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Уровень</th>
+                <th>Специальность</th>
+                <th class="num">База 2026 (КЦпр)</th>
+                <th class="num">T_j</th>
+                <th class="num">РГ_j</th>
+                <th class="num">Формула расчёта</th>
+                <th class="num">Предел 2027 (З_ij)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-kcp-ped">
+                <td>Ординатура</td>
+                <td><strong>31.08.19 Педиатрия</strong></td>
+                <td class="num">7</td>
+                <td class="num">5%</td>
+                <td class="num">1</td>
+                <td class="num">7 × 1.05 + 1 = 8.35</td>
+                <td class="num ok-val">8 мест</td>
+              </tr>
+              <tr id="row-kcp-inf">
+                <td>Ординатура</td>
+                <td><strong>31.08.35 Инфекционные болезни</strong></td>
+                <td class="num">7</td>
+                <td class="num">5%</td>
+                <td class="num">1</td>
+                <td class="num">7 × 1.05 + 1 = 8.35</td>
+                <td class="num ok-val">8 мест</td>
+              </tr>
+              <tr id="row-kcp-epi">
+                <td>Ординатура</td>
+                <td><strong>32.08.12 Эпидемиология</strong></td>
+                <td class="num">12</td>
+                <td class="num">5%</td>
+                <td class="num">2</td>
+                <td class="num">12 × 1.05 + 2 = 14.60</td>
+                <td class="num ok-val">15 мест</td>
+              </tr>
+              <tr id="row-kcp-vak-inf">
+                <td>Аспирантура</td>
+                <td><strong>3.1.22 Инфекционные болезни</strong></td>
+                <td class="num">4</td>
+                <td class="num">5%</td>
+                <td class="num">1</td>
+                <td class="num">4 × 1.05 + 1 = 5.20</td>
+                <td class="num ok-val">5 мест</td>
+              </tr>
+              <tr id="row-kcp-vak-epi">
+                <td>Аспирантура</td>
+                <td><strong>3.2.2 Эпидемиология</strong></td>
+                <td class="num">4</td>
+                <td class="num">5%</td>
+                <td class="num">1</td>
+                <td class="num">4 × 1.05 + 1 = 5.20</td>
+                <td class="num ok-val">5 мест</td>
+              </tr>
+              <tr class="summary-row">
+                <td colspan="2">Итого согласованный контингент института</td>
+                <td class="num">34</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">34.00 → 41.70</td>
+                <td class="num accent-val">41 место (+20.6%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <!-- MODAL AUTH 152-FZ -->
-  <div id="authModal" class="modal-overlay" style="display: none;">
-    <div class="modal-box">
-      <h3>Защищенный периметр (152-ФЗ)</h3>
-      <p>Для доступа к институциональному контуру введите служебный PIN-код доступа сотрудника ФБУН ЦНИИ Эпидемиологии.</p>
-      <input type="password" id="pinInput" class="pin-input" maxlength="8" placeholder="••••" value="2026">
-      <button class="btn-login" onclick="verifyPin()">Подтвердить доступ</button>
-      <div class="pin-hint">По умолчанию: <strong>2026</strong> (институциональный служебный PIN)</div>
-    </div>
-  </div>
-
   <script>
-    const API_BASE = window.location.pathname.startsWith("/crie") ? "/crie" : "";
-    const BENCHMARK_DOCS = [
-      { id: "01", name: "01_Протокол_УМС_9_26_от_09_09_2026.docx", title: "Протокол заседания УМС № 9/26 от 09.09.2026", type: "Протокол УМС", annotation: "Повестка, кворум академика Горелова А.В., внедрение модуля ИИ (72 ч.), пособие по кори Тагировой З.Г." },
-      { id: "02", name: "02_Протокол_УМС_10_26_от_14_10_2026.docx", title: "Протокол заседания УМС № 10/26 от 14.10.2026", type: "Протокол УМС", annotation: "Утверждение календарных графиков зимней сессии и 9 локальных положений института." },
-      { id: "03", name: "03_Приказ_о_формировании_комиссий_на_2027_год.docx", title: "Приказ о формировании комиссий на 2027 год", type: "Приказ директора", annotation: "Утверждение составов ГЭК, комиссий по приему кандидатских экзаменов и приемной комиссии по образцу приказа № 96." },
-      { id: "04", name: "04_Расписание_зимней_сессии_2026_2027.docx", title: "Расписание зимней экзаменационной сессии (25.01–25.02.2027)", type: "Расписание", annotation: "Расписание по группам 25ОЭ, 26ОЭ, 25ОИ, 26ОИ, 25ОП, 26ОП и аспирантуре с аудиториями и экзаменаторами." },
-      { id: "05", name: "05_Учебные_планы_ординатура_2026_2027.docx", title: "Сводные учебные планы ординатуры (120 з.е. / 4 320 ч.)", type: "Учебный план", annotation: "Специальности: 32.08.12 «Эпидемиология», 31.08.35 «Инфекционные болезни», 31.08.19 «Педиатрия»." },
-      { id: "06", name: "06_Справка_о_нагрузке_и_кадровом_обеспечении.docx", title: "Справка о кадровом обеспечении и нагрузке ППС", type: "Справка", annotation: "17 преподавателей, 4 450 ч. нагрузки кафедр, остепененность 88.2% при нормативе ФГОС не менее 70%." },
-      { id: "07_01", name: "07_01_Положение_об_организации_ОД_в_аспирантуре.docx", title: "Положение об организации ОД в аспирантуре ЦНИИЭ", type: "Положение", annotation: "Регламент образовательного процесса по программам подготовки научных кадров." },
-      { id: "07_02", name: "07_02_Положение_об_организации_ОД_в_ординатуре.docx", title: "Положение об организации ОД в ординатуре ЦНИИЭ", type: "Положение", annotation: "Порядок реализации программ ординатуры высшей квалификации." },
-      { id: "07_03", name: "07_03_Положение_о_проведении_ВСОКО.docx", title: "Положение о внутренней системе оценки качества (ВСОКО)", type: "Положение", annotation: "Критерии оценки и мониторинг качества образовательных программ." },
-      { id: "07_04", name: "07_04_Положение_о_текущем_контроле_и_ПА_в_ординатуре.docx", title: "Положение о текущем контроле и ПА в ординатуре", type: "Положение", annotation: "Формы контроля успеваемости и регламент промежуточной аттестации ординаторов." },
-      { id: "07_05", name: "07_05_Положение_о_текущем_контроле_и_ПА_в_аспирантуре.docx", title: "Положение о текущем контроле и ПА в аспирантуре", type: "Положение", annotation: "Оценка выполнения индивидуального плана научной работы аспирантов." },
-      { id: "07_06", name: "07_06_Положение_об_ЭИОС.docx", title: "Положение об электронной среде (ЭИОС ЦНИИЭ)", type: "Положение", annotation: "Функционирование ЭИОС, учет успеваемости и электронные ресурсы института." },
-      { id: "07_07", name: "07_07_Положение_о_ГИА_в_ординатуре.docx", title: "Положение о государственной итоговой аттестации (ГИА)", type: "Положение", annotation: "Порядок работы ГЭК, этапы сдачи экзамена и апелляций." },
-      { id: "07_08", name: "07_08_Положение_об_итоговой_аттестации_в_аспирантуре.docx", title: "Положение об итоговой аттестации в аспирантуре", type: "Положение", annotation: "Оценка научного доклада и готовности диссертационного исследования." },
-      { id: "07_09", name: "07_09_Положение_о_стипендиальном_обеспечении.docx", title: "Положение о стипендиальном обеспечении", type: "Положение", annotation: "Назначение академических и материальных выплат обучающимся." }
-    ];
-
-    function renderBenchmarkDocs() {
-      const grid = document.getElementById("benchmarkDocsGrid");
-      grid.innerHTML = BENCHMARK_DOCS.map(doc => `
-        <article class="doc-card">
-          <div class="doc-header">
-            <span class="badge-tag">${doc.type}</span>
-            <span style="font-size: 0.75rem; color: #64748b;">2026–2027</span>
-          </div>
-          <h3 class="doc-title">${doc.title}</h3>
-          <p class="doc-annotation">${doc.annotation}</p>
-          <a href="${API_BASE}/api/download/${doc.name}" class="btn-download-docx" download>
-            <span>📄</span> Скачать .DOCX
-          </a>
-        </article>
-      `).join("");
-    }
-
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-tab").forEach(el => el.classList.remove("active"));
-      const targetTab = document.getElementById(tabId);
-      if (targetTab) targetTab.classList.add("active");
-      if (window.event && window.event.target && window.event.target.classList && window.event.target.classList.contains("nav-tab")) {
-        window.event.target.classList.add("active");
-      }
-      if (tabId === "tab-catalog") {
-        performSearch();
-      } else if (tabId === "tab-feedback") {
-        loadFeedbackRegistry();
-      }
-    }
-
-    function showAuthModal() {
-      document.getElementById("authModal").style.display = "flex";
-    }
-
-    function verifyPin() {
-      const pin = document.getElementById("pinInput").value;
-      fetch(`${API_BASE}/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin: pin })
-      })
-      .then(res => res.json())
-      .then(data => {
-        if (data.success) {
-          localStorage.setItem("crie_token", data.token);
-          document.getElementById("authModal").style.display = "none";
-          document.getElementById("authBadgeText").innerText = "Авторизован (152-ФЗ)";
-          document.getElementById("authStatusBadge").style.borderColor = "#059669";
-        } else {
-          alert(data.error || "Неверный PIN");
-        }
-      })
-      .catch(() => {
-        // Local fallback PIN check
-        if (pin === "2026") {
-          localStorage.setItem("crie_token", "token-2026");
-          document.getElementById("authModal").style.display = "none";
-          document.getElementById("authBadgeText").innerText = "Авторизован (152-ФЗ)";
-        } else {
-          alert("Неверный служебный PIN");
-        }
-      });
-    }
-
-    let activeSessionId = null;
-
-    function toggleApprovedStandard() {
-      const isChecked = document.getElementById("approvedCheckbox").checked;
-      if (activeSessionId) {
-        // Уведомляем бэкенд о смене статуса утверждения для текущей сессии
-        fetch(`${API_BASE}/api/documents/session/${activeSessionId}/patch`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ is_approved: isChecked })
-        })
-        .then(r => r.json())
-        .then(updated => {
-          updateDocumentPreview(updated, updated.compiled_doc);
-        });
-      }
-    }
-
-    function selectPredefinedTemplate() {
-      const sel = document.getElementById("quickTemplateSelect");
-      const tplId = sel.value;
-      if (!tplId) return;
-      document.getElementById("chatInput").value = `Примени утвержденный образец ${tplId}`;
-      sendChatMessage();
-      sel.value = "";
-    }
-
-    function updateDocumentPreview(session, docMeta) {
-      if (!session) return;
-      if (session.session_id) activeSessionId = session.session_id;
-
-      // Бейдж статуса
-      const badge = document.getElementById("previewBadge");
-      const ver = document.getElementById("previewVersion");
-      if (session.is_approved) {
-        badge.className = "doc-badge-approved";
-        badge.innerText = "✓ Утвержденный образец";
-      } else {
-        badge.className = "doc-badge-draft";
-        badge.innerText = "Рабочий проект (агентская верстка)";
-      }
-      ver.innerText = `v${session.version || 1}`;
-
-      // Поля документа
-      document.getElementById("gostDocType").innerText = session.doc_type || "ПРИКАЗ";
-      document.getElementById("gostDate").innerText = session.date ? `«${session.date.slice(0,2)}» ${session.date.slice(3)}` : "Дата";
-      document.getElementById("gostNumber").innerHTML = `№ ${session.number || '26-ОД/01'}<br>г. Москва`;
-      document.getElementById("gostSubject").innerText = session.title || "Приказ по Образовательному центру";
-      document.getElementById("gostPreamble").innerText = session.preamble || "";
-      document.getElementById("gostHeadDoctor").innerText = session.head_doctor || "Директор института, академик РАН";
-
-      // Пункты
-      const itemsContainer = document.getElementById("gostItemsContainer");
-      const actions = session.actions || [];
-      if (actions.length > 0) {
-        itemsContainer.innerHTML = actions.map((act, idx) => {
-          const pref = act.trim().startsWith(`${idx+1}.`) ? "" : `${idx+1}. `;
-          return `<div class="gost-item">${pref}${act}</div>`;
-        }).join("");
-      }
-
-      // Таблицы (если есть)
-      const tblContainer = document.getElementById("gostTableContainer");
-      if (session.doc_model && session.doc_model.sections) {
-        let tablesHtml = "";
-        session.doc_model.sections.forEach(sec => {
-          if (sec.table && sec.table.headers) {
-            tablesHtml += `
-              <div style="font-weight: bold; margin-top: 10px; font-size: 0.85rem;">${sec.heading || 'Таблица регламента'}</div>
-              <table class="gost-table">
-                <thead><tr>${sec.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
-                <tbody>${(sec.table.rows || []).map(row => `<tr>${row.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
-              </table>
-            `;
+    // Live normative count hydration from /health (graceful fallback to 1 697)
+    (function hydrateHealthCount() {
+      var healthPath = window.location.pathname.startsWith("/crie") ? "/crie/health" : "/health";
+      fetch(healthPath)
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (data && typeof data.indexed_documents === "number" && data.indexed_documents > 0) {
+            var el = document.getElementById("normativeCount");
+            if (el) el.innerText = data.indexed_documents.toLocaleString("ru-RU");
           }
-        });
-        tblContainer.innerHTML = tablesHtml;
-      } else {
-        tblContainer.innerHTML = "";
-      }
+        })
+        .catch(function() {});
+    })();
 
-      // Ссылка на скачивание
-      if (docMeta && docMeta.download_url) {
-        const dlBtn = document.getElementById("btnPreviewDownload");
-        dlBtn.href = docMeta.download_url;
-        dlBtn.download = docMeta.file_name || "Документ_ГОСТ.docx";
+    // Tab switching
+    function showTab(tabId, btn) {
+      document.querySelectorAll(".tab-pane").forEach(function(el) { el.classList.remove("active"); });
+      document.querySelectorAll(".tab-btn").forEach(function(el) { el.classList.remove("active"); });
+      var target = document.getElementById(tabId);
+      if (target) target.classList.add("active");
+
+      var targetBtn = btn || document.querySelector('[data-tab="' + tabId + '"]');
+      if (targetBtn) targetBtn.classList.add("active");
+    }
+
+    // Dynamic Navigation & Highlighting triggered by Agent
+    function navigateToTab(tabId, targetElementId) {
+      showTab(tabId);
+
+      if (targetElementId) {
+        setTimeout(function() {
+          var el = document.getElementById(targetElementId);
+          if (!el && targetElementId.indexOf("row-") !== 0) {
+            el = document.getElementById("row-" + targetElementId.replace(/\./g, "-"));
+          }
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.classList.add("highlight-glow");
+            setTimeout(function() {
+              el.classList.remove("highlight-glow");
+            }, 3500);
+          }
+        }, 150);
       }
     }
 
-    function markCurrentAsApproved() {
-      if (!activeSessionId) {
-        alert("Сначала создайте или откройте документ для утверждения.");
+    // Ask Advisor directly from any tab
+    function askAdvisor(queryText) {
+      showTab('tab-chat');
+      var input = document.getElementById("chatInput");
+      input.value = queryText;
+      sendMessage();
+    }
+
+    // Send Quick Reply Chip
+    function sendQuickReply(replyText) {
+      var input = document.getElementById("chatInput");
+      input.value = replyText;
+      sendMessage();
+    }
+
+    // Stable Session ID via localStorage
+    var sessionId = localStorage.getItem("crie_stable_session_id");
+    if (!sessionId) {
+      sessionId = "crie_sess_" + Math.random().toString(36).substring(2, 10);
+      localStorage.setItem("crie_stable_session_id", sessionId);
+    }
+
+    // Uploaded documents memory for the current dialog
+    var uploadedDocsKey = "crie_uploaded_docs_" + sessionId;
+    var uploadedDocs = [];
+    var docsPanelCollapsed = false;
+    var pendingDuplicateFile = null;
+
+    function loadUploadedDocs() {
+      try {
+        var raw = localStorage.getItem(uploadedDocsKey);
+        var parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) uploadedDocs = parsed;
+      } catch (e) {
+        uploadedDocs = [];
+      }
+      renderUploadedDocsPanel();
+    }
+
+    function saveUploadedDocs() {
+      try {
+        localStorage.setItem(uploadedDocsKey, JSON.stringify(uploadedDocs));
+      } catch (e) {}
+    }
+
+    function formatReadableFilename(name) {
+      if (!name) return "";
+      var safe = escapeHtml(name);
+      // Insert zero-width break opportunities after underscores/hyphens/slashes and before extension dot
+      return safe
+        .replace(/([_\-\/])/g, "$1<wbr>")
+        .replace(/(\.[A-Za-z0-9]{2,5})$/, "<wbr>$1");
+    }
+
+    function getFileExtLabel(name) {
+      if (!name || name.indexOf(".") === -1) return "Файл";
+      var ext = name.split(".").pop().trim();
+      if (!ext || ext.length > 5) return "Файл";
+      return ext.toUpperCase();
+    }
+
+    function renderUploadedDocsPanel(highlightName) {
+      var panel = document.getElementById("uploadedDocsPanel");
+      if (!panel) return;
+
+      if (!uploadedDocs.length) {
+        panel.className = "uploaded-docs-panel";
+        panel.innerHTML = "";
         return;
       }
-      fetch(`${API_BASE}/api/documents/session/${activeSessionId}/patch`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ is_approved: true })
-      })
-      .then(r => r.json())
-      .then(updated => {
-        document.getElementById("approvedCheckbox").checked = true;
-        updateDocumentPreview(updated, updated.compiled_doc);
-        alert("Документ успешно утвержден как эталонный образец учреждения!");
+
+      var classes = "uploaded-docs-panel has-docs" + (docsPanelCollapsed ? " collapsed" : "");
+      panel.className = classes;
+
+      var count = uploadedDocs.length;
+      var headerHtml =
+        "<div class='uploaded-docs-header'>" +
+          "<span class='uploaded-docs-title'>" +
+            "<svg class='btn-icon-svg' viewBox='0 0 24 24' aria-hidden='true'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><polyline points='14 2 14 8 20 8'/></svg>" +
+            "Учтённые документы (" + count + ")" +
+          "</span>" +
+          "<button type='button' class='uploaded-docs-toggle' onclick='toggleUploadedDocsPanel()'>" +
+            (docsPanelCollapsed ? "Показать список" : "Свернуть") +
+          "</button>" +
+        "</div>";
+
+      var listHtml = "<div class='uploaded-docs-list'>";
+      uploadedDocs.forEach(function(doc, idx) {
+        var isHi = highlightName && doc.name.toLowerCase() === highlightName.toLowerCase();
+        var sizePart = doc.sizeKb ? (doc.sizeKb + " КБ · ") : "";
+        var statusLabel = doc.statusLabel || "учтён в диалоге";
+        listHtml +=
+          "<div class='uploaded-doc-item" + (isHi ? " doc-highlight" : "") + "'>" +
+            "<div class='uploaded-doc-main'>" +
+              "<span class='uploaded-doc-ext'>" + escapeHtml(getFileExtLabel(doc.name)) + "</span>" +
+              "<div class='uploaded-doc-info'>" +
+                "<span class='uploaded-doc-name'>" + formatReadableFilename(doc.name) + "</span>" +
+                "<span class='uploaded-doc-meta'>" + sizePart + "<span class='uploaded-doc-status'>" + escapeHtml(statusLabel) + "</span></span>" +
+              "</div>" +
+            "</div>" +
+            "<button type='button' class='uploaded-doc-remove' title='Скрыть из списка' aria-label='Скрыть документ из списка' onclick='removeUploadedDoc(" + idx + ")'>×</button>" +
+          "</div>";
       });
-    }
+      listHtml += "</div>";
 
-    function openUploadModal() {
-      document.getElementById("uploadModal").style.display = "flex";
-    }
+      panel.innerHTML = headerHtml + listHtml;
 
-    function closeUploadModal() {
-      document.getElementById("uploadModal").style.display = "none";
-    }
-
-    function submitUploadTemplate() {
-      const fileInput = document.getElementById("uploadFileInput");
-      if (!fileInput.files || fileInput.files.length === 0) {
-        alert("Пожалуйста, выберите файл .docx");
-        return;
+      if (highlightName) {
+        setTimeout(function() {
+          var hi = panel.querySelector(".doc-highlight");
+          if (hi) hi.classList.remove("doc-highlight");
+        }, 2800);
       }
-      const file = fileInput.files[0];
-      const name = document.getElementById("uploadTplName").value.trim() || file.name.replace(".docx", "");
-      const isApproved = document.getElementById("uploadTplApproved").checked;
+    }
 
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("name", name);
-      fd.append("is_approved", isApproved ? "true" : "false");
+    function toggleUploadedDocsPanel() {
+      docsPanelCollapsed = !docsPanelCollapsed;
+      renderUploadedDocsPanel();
+    }
 
-      fetch(`${API_BASE}/api/templates/upload", {
-        method: "POST",
-        body: fd
-      })
-      .then(r => r.json())
-      .then(data => {
-        if (data.status === "success") {
-          alert(`Образец «${name}» успешно загружен и зарегистрирован в базе!`);
-          closeUploadModal();
-          // Добавляем в выпадающий список
-          const sel = document.getElementById("quickTemplateSelect");
-          const opt = document.createElement("option");
-          opt.value = data.template.id;
-          opt.innerText = (isApproved ? "✓ " : "") + name;
-          sel.appendChild(opt);
-          sel.value = data.template.id;
-          selectPredefinedTemplate();
-        } else {
-          alert("Ошибка загрузки: " + (data.detail || "Неизвестная ошибка"));
+    function removeUploadedDoc(idx) {
+      if (idx < 0 || idx >= uploadedDocs.length) return;
+      uploadedDocs.splice(idx, 1);
+      saveUploadedDocs();
+      renderUploadedDocsPanel();
+    }
+
+    function showDuplicateUploadNotice(file) {
+      var notice = document.getElementById("uploadNotice");
+      if (!notice) return;
+      pendingDuplicateFile = file;
+      docsPanelCollapsed = false;
+      renderUploadedDocsPanel(file.name);
+
+      notice.innerHTML =
+        "<div class='uploaded-doc-notice-text'>" +
+          "<strong>Документ уже загружен:</strong> «" + formatReadableFilename(file.name) + "» уже учтён в этом диалоге — повторная загрузка не требуется. Если файл обновился, загрузите его заново." +
+        "</div>" +
+        "<div class='uploaded-doc-notice-actions'>" +
+          "<button type='button' class='btn-notice-action' onclick='forceReuploadPending()'>Загрузить заново</button>" +
+          "<button type='button' class='btn-notice-dismiss' onclick='dismissUploadNotice()'>Понятно</button>" +
+        "</div>";
+      notice.className = "uploaded-doc-notice visible";
+    }
+
+    function dismissUploadNotice() {
+      var notice = document.getElementById("uploadNotice");
+      pendingDuplicateFile = null;
+      if (notice) {
+        notice.className = "uploaded-doc-notice";
+        notice.innerHTML = "";
+      }
+    }
+
+    function forceReuploadPending() {
+      var f = pendingDuplicateFile;
+      dismissUploadNotice();
+      if (f) uploadFile(f, true);
+    }
+
+    function upsertUploadedDoc(name, sizeKb, statusLabel) {
+      var existingIdx = -1;
+      for (var i = 0; i < uploadedDocs.length; i++) {
+        if (uploadedDocs[i].name.toLowerCase() === name.toLowerCase()) {
+          existingIdx = i;
+          break;
         }
-      })
-      .catch(err => alert("Ошибка отправки: " + err));
+      }
+      var entry = {
+        name: name,
+        sizeKb: sizeKb || 0,
+        statusLabel: statusLabel || "учтён в диалоге"
+      };
+      if (existingIdx !== -1) {
+        uploadedDocs.splice(existingIdx, 1);
+      }
+      uploadedDocs.unshift(entry);
+      saveUploadedDocs();
+      docsPanelCollapsed = false;
+      renderUploadedDocsPanel(name);
     }
 
-    function askSuggestion(text) {
-      document.getElementById("chatInput").value = text;
-      sendChatMessage();
+    loadUploadedDocs();
+
+    function resetSession() {
+      if (confirm("Начать новый диалог? Текущая переписка сохранится.")) {
+        localStorage.removeItem(uploadedDocsKey);
+        sessionId = "crie_sess_" + Math.random().toString(36).substring(2, 10);
+        localStorage.setItem("crie_stable_session_id", sessionId);
+        document.getElementById("chatStream").innerHTML = "";
+        location.reload();
+      }
     }
 
-    function sendChatMessage() {
-      const input = document.getElementById("chatInput");
-      const text = input.value.trim();
+    function autoGrow(el) {
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 140) + "px";
+    }
+
+    function handleKeyDown(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      } else {
+        autoGrow(e.target);
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Clipboard helper with reliable fallback for local HTTP environments
+    function copyTextToClipboard(text, onDone) {
       if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (onDone) onDone(true);
+        }).catch(function() {
+          fallbackCopy(text, onDone);
+        });
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
 
-      const container = document.getElementById("chatMessages");
-      const userDiv = document.createElement("div");
-      userDiv.className = "chat-msg user";
-      userDiv.innerText = text;
-      container.appendChild(userDiv);
-      input.value = "";
-      container.scrollTop = container.scrollHeight;
+    function fallbackCopy(text, onDone) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (onDone) onDone(ok);
+      } catch (e) {
+        if (onDone) onDone(false);
+      }
+    }
 
-      const loadingDiv = document.createElement("div");
-      loadingDiv.className = "chat-msg assistant";
-      loadingDiv.innerText = "Агент выполняет анализ требований и запуск инструментов верстки...";
-      container.appendChild(loadingDiv);
-      container.scrollTop = container.scrollHeight;
-
-      const isApprovedChecked = document.getElementById("approvedCheckbox").checked;
-
-      fetch(`${API_BASE}/api/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-CRIE-Token": localStorage.getItem("crie_token") || "2026"
-        },
-        body: JSON.stringify({
-          query: text,
-          session_id: activeSessionId,
-          use_approved: isApprovedChecked
-        })
-      })
-      .then(r => r.json())
-      .then(data => {
-        let docHtml = "";
-        if (data.generated_document) {
-          docHtml = `
-            <div style="margin-top: 12px; padding: 12px; background: rgba(5,150,105,0.2); border: 1px solid #059669; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-              <div>
-                <strong style="color: #34d399; font-size: 0.95rem;">📄 ${data.generated_document.file_name}</strong>
-                <div style="font-size: 0.75rem; color: #cbd5e1; margin-top: 2px;">
-                  ${data.generated_document.is_approved ? '✓ Утвержденный эталон • ' : ''}Стандарт: ${data.generated_document.standard} • ${(data.generated_document.size_bytes / 1024).toFixed(1)} КБ
-                </div>
-              </div>
-              <a href="${data.generated_document.download_url}" style="background: #059669; color: #fff; text-decoration: none; padding: 7px 16px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;" download>
-                📥 Скачать .DOCX
-              </a>
-            </div>
-          `;
-        }
-        let citationsHtml = "";
-        if (data.citations && data.citations.length > 0) {
-          citationsHtml = `<div class="chat-citations"><strong>Нормативные источники:</strong><br>` +
-            data.citations.map(c => `• ${c.title || c.act}`).join("<br>") + `</div>`;
-        }
-        loadingDiv.innerHTML = (data.response || data.answer || "Команда исполнена.").replace(/\n/g, "<br>") + docHtml + citationsHtml;
-        container.scrollTop = container.scrollHeight;
-
-        // Обновляем сессию и предпросмотр на правой панели
-        if (data.session_id) {
-          activeSessionId = data.session_id;
-        }
-        if (data.document_session) {
-          updateDocumentPreview(data.document_session, data.generated_document);
-        }
-      })
-      .catch(err => {
-        loadingDiv.innerText = "Ошибка обращения к агенту: " + err;
+    function copySpecialtyCode(btn) {
+      var code = btn.getAttribute("data-code") || btn.textContent.trim();
+      copyTextToClipboard(code, function(ok) {
+        if (!ok) return;
+        var origText = btn.getAttribute("data-code") || code;
+        btn.classList.add("copied");
+        btn.textContent = "✓ " + origText;
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function() {
+          btn.classList.remove("copied");
+          btn.textContent = origText;
+        }, 1600);
       });
     }
 
-    let searchTimeout = null;
-    function debounceSearch() {
-      clearTimeout(searchTimeout);
-      searchTimeout = setTimeout(performSearch, 300);
+    function toCleanCopyText(rawMd) {
+      if (!rawMd) return "";
+      var txt = String(rawMd).replace(/\r\n/g, "\n");
+      // Remove fenced code markers
+      txt = txt.replace(/```[a-zA-Z0-9_-]*\n?/g, "").replace(/```/g, "");
+      // Convert markdown links [Label](url) -> Label
+      txt = txt.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, "$1");
+      // Convert markdown table rows to tab-separated text (pastes cleanly into Word/Excel)
+      var lines = txt.split("\n");
+      var cleaned = [];
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i];
+        if (/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line)) {
+          continue;
+        }
+        if (/^\s*\|.+\|\s*$/.test(line)) {
+          var cells = line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) {
+            return c.trim();
+          });
+          cleaned.push(cells.join("\t"));
+          continue;
+        }
+        line = line.replace(/^#{1,6}\s+/, "");
+        line = line.replace(/^\s*[-*]\s+/, "• ");
+        cleaned.push(line);
+      }
+      txt = cleaned.join("\n");
+      txt = txt.replace(/\*\*(.*?)\*\*/g, "$1");
+      txt = txt.replace(/\*(.*?)\*/g, "$1");
+      txt = txt.replace(/`([^`]+)`/g, "$1");
+      return txt.replace(/\n{3,}/g, "\n\n").trim();
     }
 
-    function performSearch() {
-      const q = document.getElementById("searchInput").value;
-      const cat = document.getElementById("categorySelect").value;
-      fetch(`${API_BASE}/api/catalog/search?q=${encodeURIComponent(q)}&category=${encodeURIComponent(cat)}&limit=30`)
-        .then(r => r.json())
-        .then(data => {
-          const items = data.items || data.results || [];
-          const grid = document.getElementById("normativeDocsGrid");
-          if (items.length === 0) {
-            grid.innerHTML = `<p style="grid-column: 1/-1; color: #94a3b8; text-align: center; padding: 2rem;">По вашему запросу документов не найдено.</p>`;
-            return;
-          }
-          grid.innerHTML = items.map(doc => `
-            <article class="doc-card">
-              <div class="doc-header">
-                <span class="badge-tag">${doc.type || 'Документ'}</span>
-                <span style="font-size: 0.75rem; color: #64748b;">${doc.extension || '.docx'}</span>
-              </div>
-              <h3 class="doc-title">${doc.title || doc.file_name}</h3>
-              <p class="doc-annotation">${doc.annotation || doc.category || ''}</p>
-              <a href="${doc.download_url || ('/api/download/' + doc.file_name)}" class="btn-download-docx" download>
-                <span>📄</span> Скачать документ
-              </a>
-            </article>
-          `).join("");
+    function copyAgentMessage(btn) {
+      var raw = btn._rawText || "";
+      var clean = toCleanCopyText(raw);
+      copyTextToClipboard(clean, function(ok) {
+        if (!ok) return;
+        btn.classList.add("copied");
+        var label = btn.querySelector(".copy-label");
+        if (label) label.textContent = "Скопировано";
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function() {
+          btn.classList.remove("copied");
+          if (label) label.textContent = "Скопировать ответ";
+        }, 2000);
+      });
+    }
 
-          // Update categories select if first load
-          if (data.categories && document.getElementById("categorySelect").children.length <= 1) {
-            const select = document.getElementById("categorySelect");
-            Object.keys(data.categories).forEach(c => {
-              const opt = document.createElement("option");
-              opt.value = c;
-              opt.innerText = `${c} (${data.categories[c]})`;
-              select.appendChild(opt);
-            });
+    // Highlight medical residency (XX.XX.XX) and VAK postgraduate (X.X.X) specialty codes for 1-click copy
+    function enhanceSpecialtyCodes(htmlStr) {
+      // Split by HTML tags and skip content inside <a>, <code>, <pre>, <button>
+      var tokens = htmlStr.split(/(<[^>]+>)/g);
+      var skipDepth = 0;
+      for (var i = 0; i < tokens.length; i++) {
+        var tok = tokens[i];
+        if (!tok) continue;
+        if (tok.charAt(0) === "<") {
+          if (/^<(a|code|pre|button)\b/i.test(tok)) skipDepth++;
+          else if (/^<\/(a|code|pre|button)>/i.test(tok) && skipDepth > 0) skipDepth--;
+          continue;
+        }
+        if (skipDepth > 0) continue;
+
+        // Wrap 6-digit residency codes (e.g., 32.08.12, 31.08.35, 31.08.19)
+        tok = tok.replace(/(^|[^0-9A-Za-zА-Яа-яЁё.\-])(\d{2}\.\d{2}\.\d{2})(?![0-9.\-])/g, function(m, pre, code) {
+          return pre + '<button type="button" class="spec-code" data-code="' + code + '" onclick="copySpecialtyCode(this)" title="Нажмите, чтобы скопировать код ' + code + '">' + code + '</button>';
+        });
+
+        // Wrap VAK scientific specialty codes (e.g., 3.2.2, 3.1.22), avoiding GOST and clause references
+        tok = tok.replace(/(^|[^0-9A-Za-zА-Яа-яЁё.\-])([1-5]\.\d{1,2}\.\d{1,2})(?![0-9.\-])/g, function(m, pre, code, offset, full) {
+          var before = full.slice(Math.max(0, offset - 12), offset + pre.length).toLowerCase();
+          if (/(?:п\.|пп\.|ст\.|ч\.|разд\.|гост\s*р?)\s*$/.test(before)) return m;
+          return pre + '<button type="button" class="spec-code" data-code="' + code + '" onclick="copySpecialtyCode(this)" title="Нажмите, чтобы скопировать код ' + code + '">' + code + '</button>';
+        });
+
+        // Insert soft wrap opportunities inside long underscore-separated filenames mentioned in text
+        tok = tok.replace(/([A-Za-zА-Яа-яЁё0-9]+(?:_[A-Za-zА-Яа-яЁё0-9]+){2,}(?:\.[A-Za-z0-9]{2,5})?)/g, function(fname) {
+          return fname.replace(/_/g, "_<wbr>").replace(/(\.[A-Za-z0-9]{2,5})$/, "<wbr>$1");
+        });
+
+        tokens[i] = tok;
+      }
+      return tokens.join("");
+    }
+
+    function formatInlineMarkdown(line) {
+      var out = escapeHtml(line);
+
+      // Markdown links: [Title](url)
+      out = out.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, function(match, label, href) {
+        var cleanHref = href.trim();
+        if (cleanHref.indexOf("/download/") !== -1 || /\.(docx|zip|pdf|xlsx)$/i.test(cleanHref)) {
+          return '<a href="' + cleanHref + '" class="btn-action-dl" download style="display:inline-flex;margin:6px 0;">' + label + '</a>';
+        }
+        return '<a href="' + cleanHref + '" target="_blank" rel="noopener" class="msg-link">' + label + '</a>';
+      });
+
+      // Raw download URLs or paths in backticks or plain text
+      out = out.replace(/(?:`|\*\*|\s|^)(\/(?:crie\/)?api\/download\/[^\s`"'<>\)]+)(?:`|\*\*|\s|$)/g, function(match, href) {
+        var cleanHref = href.trim();
+        var fname = cleanHref.split("/").pop();
+        return ' <a href="' + cleanHref + '" class="btn-action-dl" download style="display:inline-flex;margin:6px 0;">Скачать ' + formatReadableFilename(fname) + '</a> ';
+      });
+
+      out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+      out = out.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      out = out.replace(/(^|[^\*])\*([^\*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+      return enhanceSpecialtyCodes(out);
+    }
+
+    function formatMarkdown(md) {
+      if (!md) return "";
+      var text = String(md).replace(/\r\n/g, "\n");
+
+      // Protect fenced code blocks first
+      var codeBlocks = [];
+      text = text.replace(/```(?:[a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, function(m, code) {
+        var idx = codeBlocks.length;
+        codeBlocks.push("<pre><code>" + escapeHtml(code.replace(/\n$/, "")) + "</code></pre>");
+        return "\n@@CODEBLOCK_" + idx + "@@\n";
+      });
+
+      var lines = text.split("\n");
+      var htmlParts = [];
+      var paraBuf = [];
+      var i = 0;
+
+      function flushPara() {
+        if (!paraBuf.length) return;
+        htmlParts.push("<p>" + paraBuf.map(formatInlineMarkdown).join("<br>") + "</p>");
+        paraBuf = [];
+      }
+
+      while (i < lines.length) {
+        var line = lines[i];
+        var trimmed = line.trim();
+
+        if (!trimmed) {
+          flushPara();
+          i++;
+          continue;
+        }
+
+        // Protected code block placeholder
+        var cbMatch = trimmed.match(/^@@CODEBLOCK_(\d+)@@$/);
+        if (cbMatch) {
+          flushPara();
+          htmlParts.push(codeBlocks[parseInt(cbMatch[1], 10)]);
+          i++;
+          continue;
+        }
+
+        // Headings
+        var hMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
+        if (hMatch) {
+          flushPara();
+          var tag = hMatch[1].length >= 3 ? "h3" : "h2";
+          htmlParts.push("<" + tag + ">" + formatInlineMarkdown(hMatch[2]) + "</" + tag + ">");
+          i++;
+          continue;
+        }
+
+        // Markdown table
+        if (trimmed.indexOf("|") !== -1 && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[i + 1])) {
+          flushPara();
+          var headers = trimmed.replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) { return c.trim(); });
+          var tHtml = "<div class='msg-table-wrap'><table><thead><tr>";
+          headers.forEach(function(h) { tHtml += "<th>" + formatInlineMarkdown(h) + "</th>"; });
+          tHtml += "</tr></thead><tbody>";
+          i += 2;
+          while (i < lines.length && lines[i].trim().indexOf("|") !== -1) {
+            var rowCells = lines[i].trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function(c) { return c.trim(); });
+            tHtml += "<tr>";
+            for (var c = 0; c < headers.length; c++) {
+              tHtml += "<td>" + formatInlineMarkdown(rowCells[c] || "") + "</td>";
+            }
+            tHtml += "</tr>";
+            i++;
+          }
+          tHtml += "</tbody></table></div>";
+          htmlParts.push(tHtml);
+          continue;
+        }
+
+        // Unordered list
+        if (/^\s*[-*•]\s+/.test(line)) {
+          flushPara();
+          var ulHtml = "<ul>";
+          while (i < lines.length && /^\s*[-*•]\s+/.test(lines[i])) {
+            var itemText = lines[i].replace(/^\s*[-*•]\s+/, "");
+            ulHtml += "<li>" + formatInlineMarkdown(itemText) + "</li>";
+            i++;
+          }
+          ulHtml += "</ul>";
+          htmlParts.push(ulHtml);
+          continue;
+        }
+
+        // Ordered list
+        if (/^\s*\d+[\.\)]\s+/.test(line)) {
+          flushPara();
+          var olHtml = "<ol>";
+          while (i < lines.length && /^\s*\d+[\.\)]\s+/.test(lines[i])) {
+            var olText = lines[i].replace(/^\s*\d+[\.\)]\s+/, "");
+            olHtml += "<li>" + formatInlineMarkdown(olText) + "</li>";
+            i++;
+          }
+          olHtml += "</ol>";
+          htmlParts.push(olHtml);
+          continue;
+        }
+
+        paraBuf.push(line);
+        i++;
+      }
+
+      flushPara();
+      return htmlParts.join("");
+    }
+
+    function appendUserMessage(text, isRawHtml) {
+      var stream = document.getElementById("chatStream");
+      var row = document.createElement("div");
+      row.className = "msg-row user";
+      var bodyHtml = isRawHtml ? text : escapeHtml(text).replace(/\n/g, "<br>");
+      row.innerHTML = "<div class='msg-bubble'><div class='msg-content'>" + bodyHtml + "</div></div>";
+      stream.appendChild(row);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function appendAgentMessage(text, thoughts, docUrl, uiActions, quickReplies, options) {
+      var opts = options || {};
+      var stream = document.getElementById("chatStream");
+      var row = document.createElement("div");
+      row.className = "msg-row agent";
+
+      var thoughtHtml = "";
+      if (thoughts && thoughts.trim()) {
+        thoughtHtml = "<details class='thought-accordion' open>" +
+          "<summary>Обоснование ответа</summary>" +
+          "<div class='thought-body'>" + escapeHtml(thoughts) + "</div>" +
+          "</details>";
+      }
+
+      var formattedText = formatMarkdown(text);
+
+      // Copy button row for quick transfer into Word / GOST memos
+      var toolsHtml = "";
+      if (!opts.hideCopy && text && text.trim()) {
+        toolsHtml =
+          "<div class='msg-tools'>" +
+            "<button type='button' class='btn-copy-msg' onclick='copyAgentMessage(this)' title='Скопировать текст ответа без лишней разметки'>" +
+              "<svg class='btn-icon-svg' viewBox='0 0 24 24' aria-hidden='true'><rect x='9' y='9' width='13' height='13' rx='2' ry='2'/><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/></svg>" +
+              "<span class='copy-label'>Скопировать ответ</span>" +
+            "</button>" +
+          "</div>";
+      }
+
+      // Build Action Bar
+      var actionBarHtml = "";
+      var actions = (uiActions || []).slice();
+      if (docUrl && !actions.some(function(a) { return a.url === docUrl; })) {
+        actions.push({ type: "download", url: docUrl, label: "Скачать сформированный документ (.docx)" });
+      }
+
+      if (actions.length > 0) {
+        actionBarHtml = "<div class='agent-actions-bar'>";
+        actions.forEach(function(act) {
+          if (act.type === "navigate_tab") {
+            var targetParam = act.target_row ? "'" + act.target_row + "'" : "null";
+            actionBarHtml += "<button class='btn-action-tab' onclick=\"navigateToTab('" + act.tab_id + "', " + targetParam + ")\" title=\"" + escapeHtml(act.tooltip || "") + "\">" + escapeHtml(act.label) + "</button>";
+          } else if (act.type === "download") {
+            actionBarHtml += "<a href='" + act.url + "' class='btn-action-dl' download>" + escapeHtml(act.label) + "</a>";
           }
         });
+        actionBarHtml += "</div>";
+      }
+
+      // Build Quick Replies
+      var quickRepliesHtml = "";
+      if (quickReplies && quickReplies.length > 0) {
+        quickRepliesHtml = "<div class='quick-replies-bar'><span class='quick-replies-label'>Уточняющие запросы:</span>";
+        quickReplies.forEach(function(qr) {
+          quickRepliesHtml += "<button class='chip-quick-reply' onclick='sendQuickReply(this.innerText)'>" + escapeHtml(qr) + "</button>";
+        });
+        quickRepliesHtml += "</div>";
+      }
+
+      row.innerHTML = "<div class='msg-avatar' aria-hidden='true'>Ц</div>" +
+        "<div class='msg-bubble'>" +
+        thoughtHtml +
+        "<div class='msg-content'>" + formattedText + "</div>" +
+        toolsHtml +
+        actionBarHtml +
+        quickRepliesHtml +
+        "</div>";
+
+      var copyBtn = row.querySelector(".btn-copy-msg");
+      if (copyBtn) copyBtn._rawText = text;
+
+      stream.appendChild(row);
+      stream.scrollTop = stream.scrollHeight;
     }
 
-    function recalculateWorkload() {
-      const students = parseInt(document.getElementById("calcStudents").value) || 45;
-      const faculty = parseInt(document.getElementById("calcFaculty").value) || 17;
-      fetch(`${API_BASE}/api/workload/calculate", {
+    function sendMessage() {
+      var input = document.getElementById("chatInput");
+      var q = input.value.trim();
+      if (!q) return;
+
+      appendUserMessage(q);
+      input.value = "";
+      input.style.height = "auto";
+
+      var stream = document.getElementById("chatStream");
+      var loadDiv = document.createElement("div");
+      loadDiv.id = "agentTyping";
+      loadDiv.className = "msg-row agent";
+      loadDiv.innerHTML = "<div class='msg-avatar' aria-hidden='true'>Ц</div><div class='msg-bubble'><span class='msg-typing'>Поиск в нормативной базе института...</span></div>";
+      stream.appendChild(loadDiv);
+      stream.scrollTop = stream.scrollHeight;
+
+      var apiPath = window.location.pathname.startsWith("/crie") ? "/crie/api/chat" : "/api/chat";
+
+      fetch(apiPath, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ students_count: students, faculty_count: faculty })
+        body: JSON.stringify({ message: q, session_id: sessionId })
       })
-      .then(r => r.json())
-      .then(data => {
-        document.getElementById("calcResults").innerHTML = `
-          <div class="calc-metric"><span>Учебная программа ординатуры:</span><strong>120 з.е. (4 320 ч.)</strong></div>
-          <div class="calc-metric"><span>Суммарная нагрузка кафедр:</span><strong>${data.total_planned_hours} ч.</strong></div>
-          <div class="calc-metric"><span>Средняя нагрузка на 1 преподавателя:</span><strong>${data.average_load_per_faculty_member_hours} ч./год</strong></div>
-          <div class="calc-metric"><span>Доля преподавателей с учеными степенями:</span><strong style="color: #34d399;">${data.degree_holding_percentage}% (Норматив ФГОС: ≥ 70%)</strong></div>
-          <div class="calc-metric"><span>Статус соответствия лицензионным нормам:</span><strong style="color: #38bdf8;">${data.compliance_status}</strong></div>
-        `;
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var el = document.getElementById("agentTyping");
+        if (el) el.remove();
+
+        var thoughts = data.thought_process || "";
+        var answer = data.answer || data.response || "Запрос выполнен.";
+        var docUrl = null;
+        if (data.generated_document && data.generated_document.download_url) {
+          docUrl = data.generated_document.download_url;
+        } else if (data.action_type === "kcp_calculation") {
+          docUrl = "/crie/api/download/raschet_kcp_2027_2026-11-17.docx";
+        }
+
+        var uiActions = data.ui_actions || [];
+        var quickReplies = data.quick_replies || [];
+
+        appendAgentMessage(answer, thoughts, docUrl, uiActions, quickReplies);
+      })
+      .catch(function() {
+        var el = document.getElementById("agentTyping");
+        if (el) el.remove();
+        appendAgentMessage("Произошла ошибка связи с сервером. Повторите запрос.", "", null, [], [], { hideCopy: true });
       });
     }
 
-    // FEEDBACK & OBSERVATIONS SYSTEM
-    function openFeedbackModal() {
-      const modal = document.getElementById("feedbackModal");
-      if (!modal) return;
-      modal.style.display = "flex";
+    function uploadFile(file, forceReupload) {
+      var fileInput = document.getElementById("fileInput");
+      if (fileInput) fileInput.value = "";
+      if (!file) return;
 
-      const savedAuthor = localStorage.getItem("crie_feedback_author") || "";
-      const savedRole = localStorage.getItem("crie_feedback_role") || "Сотрудник учебного отдела";
-      if (savedAuthor && !document.getElementById("fbAuthor").value) {
-        document.getElementById("fbAuthor").value = savedAuthor;
-      }
-      if (savedRole) {
-        document.getElementById("fbRole").value = savedRole;
-      }
+      var alreadyInSession = uploadedDocs.some(function(d) {
+        return d.name.toLowerCase() === file.name.toLowerCase();
+      });
 
-      let ctx = "";
-      const subjectEl = document.getElementById("gostSubject");
-      const verEl = document.getElementById("previewVersion");
-      const quickSel = document.getElementById("quickTemplateSelect");
-      if (subjectEl && subjectEl.innerText && subjectEl.innerText !== "Приказ по Образовательному центру") {
-        ctx = subjectEl.innerText + (verEl ? ` (${verEl.innerText})` : "");
-      } else if (quickSel && quickSel.selectedOptions && quickSel.selectedOptions[0]) {
-        ctx = quickSel.selectedOptions[0].innerText;
-      }
-      if (activeSessionId) {
-        ctx += (ctx ? " • " : "") + `Сессия: ${activeSessionId}`;
-      }
-      document.getElementById("fbDocContext").value = ctx;
-      document.getElementById("fbText").focus();
-    }
-
-    function closeFeedbackModal() {
-      const modal = document.getElementById("feedbackModal");
-      if (modal) modal.style.display = "none";
-    }
-
-    function submitFeedbackForm() {
-      const author = document.getElementById("fbAuthor").value.trim() || "Сотрудник ОЦ";
-      const role = document.getElementById("fbRole").value;
-      const category = document.getElementById("fbCategory").value;
-      const severity = document.getElementById("fbSeverity").value;
-      const docContext = document.getElementById("fbDocContext").value.trim();
-      const feedbackText = document.getElementById("fbText").value.trim();
-      const expectedBehavior = document.getElementById("fbExpected").value.trim();
-
-      if (!feedbackText) {
-        alert("Пожалуйста, опишите суть замечания или обнаруженную ошибку.");
-        document.getElementById("fbText").focus();
+      if (alreadyInSession && !forceReupload) {
+        showDuplicateUploadNotice(file);
         return;
       }
 
-      const btn = document.getElementById("btnSubmitFeedback");
-      btn.disabled = true;
-      btn.innerText = "Сохранение...";
+      dismissUploadNotice();
 
-      localStorage.setItem("crie_feedback_author", author);
-      localStorage.setItem("crie_feedback_role", role);
+      var sizeKb = Math.max(1, Math.round(file.size / 1024));
+      var formData = new FormData();
+      formData.append("file", file);
+      formData.append("session_id", sessionId);
 
-      fetch(`${API_BASE}/api/feedback", {
+      appendUserMessage("Прикреплён документ: «" + formatReadableFilename(file.name) + "» (" + sizeKb + " КБ)", true);
+
+      var stream = document.getElementById("chatStream");
+      var uploadLoader = document.createElement("div");
+      uploadLoader.id = "uploadTyping";
+      uploadLoader.className = "msg-row agent";
+      uploadLoader.innerHTML = "<div class='msg-avatar' aria-hidden='true'>Ц</div><div class='msg-bubble'><span class='msg-typing'>Обработка документа «" + formatReadableFilename(file.name) + "»...</span></div>";
+      stream.appendChild(uploadLoader);
+      stream.scrollTop = stream.scrollHeight;
+
+      var uploadPath = window.location.pathname.startsWith("/crie") ? "/crie/api/documents/upload" : "/api/documents/upload";
+
+      fetch(uploadPath, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          author: author,
-          role: role,
-          category: category,
-          severity: severity,
-          feedback_text: feedbackText,
-          expected_behavior: expectedBehavior,
-          document_context: docContext,
-          session_id: activeSessionId
-        })
+        body: formData
       })
-      .then(r => r.json())
-      .then(res => {
-        btn.disabled = false;
-        btn.innerText = "Сохранить на сервере";
-        if (res.status === "success") {
-          alert("✓ Замечание успешно зафиксировано на сервере в базе данных опытной эксплуатации!");
-          closeFeedbackModal();
-          document.getElementById("fbText").value = "";
-          document.getElementById("fbExpected").value = "";
-          loadFeedbackRegistry();
-        } else {
-          alert("Ошибка сохранения: " + (res.detail || "Неизвестная ошибка"));
+      .then(function(r) {
+        if (!r.ok) throw new Error("Upload failed");
+        return r.json();
+      })
+      .then(function(data) {
+        var loader = document.getElementById("uploadTyping");
+        if (loader) loader.remove();
+
+        var fname = (data && data.filename) ? data.filename : file.name;
+        var summaryText = (data && (data.summary || data.message)) ? String(data.summary || data.message) : "";
+        var isDuplicateBackend = Boolean(
+          (data && (data.duplicate || data.already_exists || data.already_indexed || data.status === "duplicate")) ||
+          /уже\s+(загружен|есть|учт|добавлен|в базе)/i.test(summaryText)
+        );
+
+        upsertUploadedDoc(fname, sizeKb, isDuplicateBackend ? "уже в базе" : "учтён в диалоге");
+
+        var msg = isDuplicateBackend
+          ? "Документ «" + fname + "» уже есть в базе и учтён в ответах советника."
+          : "Документ «" + fname + "» загружен и учтён в текущем диалоге.";
+        if (summaryText) {
+          msg += "\n\n**Краткое содержание:** " + summaryText;
         }
+        msg += "\n\nВыберите действие ниже или задайте вопрос по документу.";
+
+        var uploadActions = [
+          { type: "navigate_tab", tab_id: "tab-docflow", label: "Сравнить с пакетом ГОСТ" },
+          { type: "navigate_tab", tab_id: "tab-students", label: "Проверить контингент" }
+        ];
+
+        var uploadReplies = [
+          "Проверь соответствие документа требованиям ГОСТ Р 7.0.97-2016",
+          "Извлеки нормативные показатели и сравни с базой института",
+          "Подготовь проект приказа на основе загруженного документа"
+        ];
+
+        var charsNote = (data && typeof data.extracted_chars === "number" && data.extracted_chars > 0)
+          ? "Текст документа распознан (" + data.extracted_chars.toLocaleString("ru-RU") + " символов)."
+          : "";
+
+        appendAgentMessage(msg, charsNote, null, uploadActions, uploadReplies);
       })
-      .catch(err => {
-        btn.disabled = false;
-        btn.innerText = "Сохранить на сервере";
-        alert("Ошибка сети при отправке замечания: " + err);
+      .catch(function() {
+        var loader = document.getElementById("uploadTyping");
+        if (loader) loader.remove();
+        appendAgentMessage("Не удалось обработать файл «" + file.name + "». Убедитесь, что формат поддерживается (.docx, .pdf, .xlsx, .txt).", "", null, [], [], { hideCopy: true });
       });
     }
-
-    function loadFeedbackRegistry() {
-      const status = document.getElementById("feedbackFilterStatus") ? document.getElementById("feedbackFilterStatus").value : "all";
-      const category = document.getElementById("feedbackFilterCategory") ? document.getElementById("feedbackFilterCategory").value : "all";
-      const container = document.getElementById("feedbackListContainer");
-      if (!container) return;
-
-      container.innerHTML = `<div style="text-align: center; color: #94a3b8; padding: 2rem;">Загрузка реестра замечаний с сервера...</div>`;
-
-      let url = `${API_BASE}/api/feedback?limit=200`;
-      if (status && status !== "all") url += `&status=${encodeURIComponent(status)}`;
-      if (category && category !== "all") url += `&category=${encodeURIComponent(category)}`;
-
-      fetch(url)
-      .then(r => r.json())
-      .then(data => {
-        if (data.stats) {
-          const s = data.stats;
-          document.getElementById("statTotalFeedback").innerText = s.total || 0;
-          document.getElementById("statNewFeedback").innerText = (s.by_status && s.by_status.new) || 0;
-          document.getElementById("statInProgressFeedback").innerText = (s.by_status && s.by_status.in_progress) || 0;
-          document.getElementById("statImplementedFeedback").innerText = (s.by_status && s.by_status.implemented) || 0;
-        }
-
-        const items = data.items || [];
-        if (items.length === 0) {
-          container.innerHTML = `
-            <div style="text-align: center; color: #94a3b8; padding: 3rem; background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--border-subtle);">
-              <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">📋</span>
-              <strong style="color: #cbd5e1; font-size: 1.1rem;">Замечаний по выбранным фильтрам пока нет</strong>
-              <p style="font-size: 0.85rem; margin-top: 0.5rem;">
-                В процессе работы с документами и Агентом фиксируйте любые предложения, нажав кнопку «➕ Зафиксировать замечание» или круглую кнопку в правом нижнем углу.
-              </p>
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = items.map(it => {
-          let sevClass = "badge-sev-important";
-          if (it.severity === "Критично") sevClass = "badge-sev-critical";
-          else if (it.severity === "Пожелание") sevClass = "badge-sev-suggestion";
-
-          let statusClass = "badge-status-new";
-          if (it.status === "in_progress") { statusClass = "badge-status-in_progress"; }
-          else if (it.status === "implemented") { statusClass = "badge-status-implemented"; }
-          else if (it.status === "rejected") { statusClass = "badge-status-rejected"; }
-
-          const dateStr = (it.created_at || "").replace("T", " ").slice(0, 16);
-
-          return `
-            <div class="feedback-item-card" id="fb-card-${it.id}">
-              <div class="feedback-item-header">
-                <div>
-                  <span class="${sevClass}">${it.severity}</span>
-                  <span style="font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-left: 0.4rem;">${it.category}</span>
-                  <span style="font-size: 0.75rem; color: #64748b; margin-left: 0.5rem;">#${it.id} • ${dateStr}</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                  <span style="font-size: 0.8rem; color: #94a3b8;">${it.author} (${it.role || 'Пользователь'})</span>
-                  <select class="search-select" style="padding: 0.25rem 0.6rem; font-size: 0.75rem;" onchange="updateFeedbackStatusItem(${it.id}, this.value)">
-                    <option value="new" ${it.status === 'new' ? 'selected' : ''}>🔵 Новое</option>
-                    <option value="in_progress" ${it.status === 'in_progress' ? 'selected' : ''}>🟡 В работе</option>
-                    <option value="implemented" ${it.status === 'implemented' ? 'selected' : ''}>🟢 Учтено</option>
-                    <option value="rejected" ${it.status === 'rejected' ? 'selected' : ''}>⚪ Отклонено</option>
-                  </select>
-                </div>
-              </div>
-
-              ${it.document_context ? `<div class="feedback-context-block"><span>📄 Контекст:</span> <strong>${it.document_context}</strong></div>` : ''}
-
-              <div class="feedback-text-block">${it.feedback_text}</div>
-
-              ${it.expected_behavior ? `
-                <div class="feedback-expected-block">
-                  <strong style="color: #38bdf8; font-size: 0.8rem; display: block; margin-bottom: 2px;">Эталон / Как должно быть:</strong>
-                  ${it.expected_behavior}
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }).join("");
-      })
-      .catch(err => {
-        container.innerHTML = `<div style="color: #f87171; padding: 1.5rem; text-align: center;">Ошибка загрузки реестра замечаний: ${err}</div>`;
-      });
-    }
-
-    function updateFeedbackStatusItem(feedbackId, newStatus) {
-      fetch(`${API_BASE}/api/feedback/${feedbackId}/status`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: newStatus })
-      })
-      .then(r => r.json())
-      .then(res => {
-        if (res.status === "success") {
-          loadFeedbackRegistry();
-        } else {
-          alert("Ошибка обновления статуса: " + (res.detail || "Неизвестная ошибка"));
-        }
-      })
-      .catch(err => alert("Ошибка сети: " + err));
-    }
-
-    window.onload = function() {
-      if (API_BASE) {
-        const arch = document.getElementById("btnArchiveDl");
-        if (arch) arch.href = API_BASE + "/api/download/archive";
-        const fbExp = document.getElementById("btnFeedbackExport");
-        if (fbExp) fbExp.href = API_BASE + "/api/feedback/export";
-      }
-      renderBenchmarkDocs();
-      recalculateWorkload();
-    };
   </script>
-
-  <!-- MODAL: ЗАГРУЗКА НОВОГО ОБРАЗЦА -->
-  <div class="modal-overlay" id="uploadModal" style="display: none;">
-    <div class="modal-box" style="text-align: left; max-width: 480px;">
-      <h3 style="margin-bottom: 0.5rem; color: #fff;">Загрузить новый образец документа</h3>
-      <p style="margin-bottom: 1rem; font-size: 0.8rem; color: #94a3b8;">
-        Загрузите шаблон в формате Microsoft Word (.docx). Система автоматически проанализирует структуру документа и зарегистрирует его в реестре шаблонов.
-      </p>
-      
-      <div style="margin-bottom: 1rem;">
-        <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.3rem; color: #cbd5e1;">Файл шаблона (.docx):</label>
-        <input type="file" id="uploadFileInput" accept=".docx" style="width: 100%; font-size: 0.85rem; color: #fff;">
-      </div>
-
-      <div style="margin-bottom: 1rem;">
-        <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.3rem; color: #cbd5e1;">Название образца:</label>
-        <input type="text" id="uploadTplName" placeholder="Например: Приказ об очаговой дезинфекции" style="width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem; color: #fff; font-size: 0.85rem; outline: none;">
-      </div>
-
-      <div style="margin-bottom: 1.25rem;">
-        <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #34d399; font-weight: 600; cursor: pointer;">
-          <input type="checkbox" id="uploadTplApproved" checked style="accent-color: #059669; width: 16px; height: 16px;">
-          <span>✓ Зарегистрировать как Утвержденный эталонный образец</span>
-        </label>
-      </div>
-
-      <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
-        <button class="btn-download-docx" style="background: transparent; border-color: var(--border); color: #cbd5e1;" onclick="closeUploadModal()">Отмена</button>
-        <button class="btn-send" style="padding: 0.5rem 1.25rem;" onclick="submitUploadTemplate()">Загрузить и утвердить</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: ФИКСАЦИЯ ЗАМЕЧАНИЯ -->
-  <div class="modal-overlay" id="feedbackModal" style="display: none;">
-    <div class="modal-box" style="text-align: left; max-width: 600px; width: 95%; max-height: 90vh; overflow-y: auto;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-        <h3 style="color: #fff; margin: 0; font-size: 1.2rem;">📝 Фиксация замечания / предложения</h3>
-        <button onclick="closeFeedbackModal()" style="background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer;">&times;</button>
-      </div>
-      <p style="margin-bottom: 1rem; font-size: 0.825rem; color: #94a3b8;">
-        Замечание сохранится на сервере в постоянной базе данных для доработки системы в период опытной эксплуатации.
-      </p>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
-        <div>
-          <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.25rem;">Ваше ФИО / Автор:</label>
-          <input type="text" id="fbAuthor" class="search-input" style="width: 100%;" placeholder="Иванов И.И.">
-        </div>
-        <div>
-          <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.25rem;">Должность / Роль:</label>
-          <select id="fbRole" class="search-select" style="width: 100%;">
-            <option value="Сотрудник учебного отдела">Сотрудник учебного отдела</option>
-            <option value="Куратор ординатуры">Куратор ординатуры</option>
-            <option value="Секретарь УМС/ГЭК">Секретарь УМС/ГЭК</option>
-            <option value="Преподаватель кафедры">Преподаватель кафедры</option>
-            <option value="Руководитель ОЦ">Руководитель ОЦ</option>
-            <option value="Эксперт / Тестировщик">Эксперт / Тестировщик</option>
-            <option value="Другое">Другое</option>
-          </select>
-        </div>
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
-        <div>
-          <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.25rem;">Категория замечания:</label>
-          <select id="fbCategory" class="search-select" style="width: 100%;">
-            <option value="Ошибка в шаблоне / ГОСТ">Ошибка в шаблоне / ГОСТ</option>
-            <option value="Неточность в формулировке">Неточность в формулировке</option>
-            <option value="Вопрос по ФГОС / нормативной базе">Вопрос по ФГОС / нормативной базе</option>
-            <option value="Замечание по поведению Агента">Замечание по поведению Агента</option>
-            <option value="Удобство интерфейса (UX/UI)">Удобство интерфейса (UX/UI)</option>
-            <option value="Предложение нового документа">Предложение нового документа</option>
-            <option value="Общее замечание">Общее замечание</option>
-          </select>
-        </div>
-        <div>
-          <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.25rem;">Важность (приоритет):</label>
-          <select id="fbSeverity" class="search-select" style="width: 100%;">
-            <option value="Важно">Важно (требует исправления)</option>
-            <option value="Критично">Критично (блокирует работу)</option>
-            <option value="Пожелание">Пожелание / предложение</option>
-          </select>
-        </div>
-      </div>
-
-      <div style="margin-bottom: 0.75rem;">
-        <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.25rem;">Контекст документа (автоопределение):</label>
-        <input type="text" id="fbDocContext" class="search-input" style="width: 100%;" placeholder="Название документа или сессии">
-      </div>
-
-      <div style="margin-bottom: 0.75rem;">
-        <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.25rem;">Суть замечания / обнаруженная ошибка <span style="color: #ef4444;">*</span>:</label>
-        <textarea id="fbText" class="search-input" style="width: 100%; height: 90px; resize: vertical; font-family: inherit;" placeholder="Опишите, что именно работает не так, какую ошибку допустил агент или шаблон..."></textarea>
-      </div>
-
-      <div style="margin-bottom: 1.25rem;">
-        <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.25rem;">Как должно быть правильно (по эталону или вашему мнению):</label>
-        <textarea id="fbExpected" class="search-input" style="width: 100%; height: 60px; resize: vertical; font-family: inherit;" placeholder="Укажите правильную формулировку пункта, правильную ссылку на статью или ожидаемое поведение..."></textarea>
-      </div>
-
-      <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
-        <button class="btn-download-docx" style="background: transparent; border-color: var(--border); color: #cbd5e1;" onclick="closeFeedbackModal()">Отмена</button>
-        <button id="btnSubmitFeedback" class="btn-send" style="padding: 0.6rem 1.4rem;" onclick="submitFeedbackForm()">Сохранить на сервере</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- КНОПКА БЫСТРОЙ ФИКСАЦИИ ЗАМЕЧАНИЯ -->
-  <button id="btnFloatingFeedback" class="floating-feedback-btn" onclick="openFeedbackModal()" title="Нажмите, чтобы зафиксировать замечание или неточность">
-    <span>💬</span> Замечание / отзыв
-  </button>
 </body>
 </html>

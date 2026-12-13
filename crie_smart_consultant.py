@@ -84,31 +84,26 @@ def detect_document_intent(query: str) -> Optional[Dict[str, Any]]:
 
 
 def call_deepseek(system_prompt: str, user_prompt: str) -> Optional[str]:
-    """Вызов модели DeepSeek с защитой от сбоев сети."""
+    """Вызов LLM (Gemini-подписка PRIMARY -> DeepSeek RESERVE при лимите подписки)."""
+    import sys
+    if "/opt/sovereign-ops" not in sys.path:
+        sys.path.insert(0, "/opt/sovereign-ops")
     try:
-        req_data = {
-            "model": "deepseek-chat",
-            "temperature": 0.2,
-            "max_tokens": 2500,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt}
-            ]
-        }
-        json_payload = json.dumps(req_data).encode("utf-8")
-        req = urllib.request.Request(
-            DEEPSEEK_API_URL,
-            data=json_payload,
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {DEEPSEEK_API_KEY}"
-            }
+        import llm_router
+        res = llm_router.complete(
+            user_prompt,
+            system_prompt=system_prompt,
+            source="crie_smart_consultant",
+            tier="standard",
+            deepseek_models=["deepseek-v4-pro", "deepseek-flash"],
+            max_tokens=2500,
+            temperature=0.2,
+            timeout_sec=45,
+            deepseek_api_key=DEEPSEEK_API_KEY,
         )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            return data["choices"][0]["message"]["content"]
+        return res.text
     except Exception as e:
-        print(f"[WARN] DeepSeek API error: {e}")
+        print(f"[WARN] Sovereign LLM router error: {e}")
         return None
 
 

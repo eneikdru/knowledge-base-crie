@@ -387,8 +387,65 @@ def chat_endpoint(payload: Dict[str, Any] = Body(...)):
     if not user_q.strip():
         raise HTTPException(status_code=400, detail="Запрос не может быть пустым")
     session_id = payload.get("session_id")
-    use_approved = bool(payload.get("use_approved") or payload.get("is_approved"))
-    return crie_agent.process_request(user_q, session_id=session_id, use_approved_template_only=use_approved)
+    doc_context = payload.get("doc_context")
+    from crie_thought_agent import thought_agent
+    return thought_agent.process_query(user_q, session_id=session_id, doc_context=doc_context)
+
+@app.post("/api/documents/upload")
+@app.post("/crie/api/documents/upload")
+async def upload_document_endpoint(
+    file: UploadFile = File(...),
+    session_id: Optional[str] = Form(None)
+):
+    import hashlib
+    contents = await file.read()
+    from crie_document_parser import parse_document_bytes
+    from crie_persistent_memory import register_uploaded_doc_dedup
+    text, summary = parse_document_bytes(file.filename, contents)
+    sha = hashlib.sha256(contents).hexdigest()
+    doc_id, deduplicated = register_uploaded_doc_dedup(
+        filename=file.filename,
+        file_type=file.filename.split(".")[-1] if "." in file.filename else "bin",
+        file_size=len(contents),
+        text=text,
+        summary=summary,
+        session_id=session_id or "",
+        content_sha256=sha,
+    )
+    return {
+        "status": "success",
+        "doc_id": doc_id,
+        "deduplicated": deduplicated,
+        "filename": file.filename,
+        "summary": summary,
+        "extracted_chars": len(text),
+        "preview": text[:500] if text else ""
+    }
+
+
+@app.get("/api/documents/uploaded")
+@app.get("/crie/api/documents/uploaded")
+def list_uploaded_documents_endpoint(limit: int = 50):
+    from crie_persistent_memory import get_uploaded_docs
+    return {"documents": get_uploaded_docs(limit=limit)}
+
+@app.get("/api/dialogues/history")
+@app.get("/crie/api/dialogues/history")
+def get_dialogues_history_endpoint(limit: int = 50):
+    from crie_persistent_memory import get_conversation_history
+    return {"history": get_conversation_history(limit=limit)}
+
+@app.get("/api/dialogues/analytics")
+@app.get("/crie/api/dialogues/analytics")
+def get_dialogues_analytics_endpoint():
+    from crie_persistent_memory import get_conversation_analytics
+    return get_conversation_analytics()
+
+@app.get("/api/memory/facts")
+@app.get("/crie/api/memory/facts")
+def get_memory_facts_endpoint():
+    from crie_persistent_memory import get_all_facts, get_all_rules
+    return {"facts": get_all_facts(), "rules": get_all_rules()}
 
 
 @app.get("/api/templates")
@@ -480,6 +537,36 @@ from crie.workload.schemas import (
     WorkloadCalculationResult,
     calculate_workload,
 )
+
+
+# -------------------------------------------------------------
+# ИММУТАБЕЛЬНЫЙ КАНОН НОРМАТИВНЫХ ФОРМУЛ (Раздельное хранение)
+# -------------------------------------------------------------
+@app.get("/api/formulas")
+@app.get("/crie/api/formulas")
+def get_all_canonical_formulas():
+    from crie_regulatory_canon import load_canonical_formulas
+    return load_canonical_formulas()
+
+@app.get("/api/formulas/{formula_id}")
+@app.get("/crie/api/formulas/{formula_id}")
+def get_canonical_formula_by_id(formula_id: str):
+    from crie_regulatory_canon import get_formula_canon
+    f = get_formula_canon(formula_id)
+    if not f:
+        raise HTTPException(status_code=404, detail=f"Нормативная формула {formula_id} не найдена в каноническом реестре")
+    return f
+
+@app.post("/api/formulas/calculate")
+@app.post("/crie/api/formulas/calculate")
+def calculate_canonical_formula(payload: Dict[str, Any] = Body(...)):
+    from crie_regulatory_canon import compute_kcp_canonical
+    base = int(payload.get("base_places", payload.get("base", 12)))
+    tj = float(payload.get("tj_rate", payload.get("tj", 0.05)))
+    rg = int(payload.get("rg_group", payload.get("rg", 2)))
+    fid = payload.get("formula_id", "KCP_ORDER_824_P12")
+    return compute_kcp_canonical(base, tj, rg, fid)
+
 
 @app.post("/api/workload/calculate", response_model=WorkloadCalculationResult)
 @app.post("/crie/api/workload/calculate", response_model=WorkloadCalculationResult)

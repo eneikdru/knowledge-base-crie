@@ -30,3 +30,10 @@ data/templates/uploaded/
 # User feedback runtime database
 data/feedback/*.db
 data/feedback/*.jsonl
+
+# Local runtime state & agent metadata
+.agents/
+data/agent_memory.sqlite*
+data/factory_sync_status.json
+data/pipeline_status.json
+data/ux_engineer_state.json
